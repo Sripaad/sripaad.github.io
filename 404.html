@@ -1,12 +1,221 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <script>if (location.hostname === "sripaad.github.io") location.replace("https://sripaad.com" + location.pathname + location.search + location.hash);</script>
-    <title>Sripaad Srinivasan</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page not found · Sripaad Srinivasan</title>
+    <meta name="robots" content="noindex">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0C0D10">
     <link rel="canonical" href="https://sripaad.com/">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23000'/><text x='2' y='13' font-family='monospace' font-size='13' fill='%230f0'>$</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0..1&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --night: #0C0D10;
+            --light: #ECE8E0;
+            --dim: #96938D;
+            --ember: #F08A3C;
+            --gutter: clamp(1.1rem, 2.2vw, 2rem);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: var(--night);
+            color: var(--light);
+            font-family: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.4;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        a {
+            color: inherit;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 0.2em;
+        }
+
+        a:hover {
+            color: var(--ember);
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--ember);
+            outline-offset: 4px;
+        }
+
+        .corner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 1.2rem var(--gutter);
+            font-size: 0.95rem;
+            text-decoration: none;
+        }
+
+        .corner:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            position: fixed;
+            left: max(var(--gutter), 7.5vw);
+            bottom: clamp(2.5rem, 12vh, 7rem);
+            max-width: min(26rem, calc(100vw - 2 * var(--gutter)));
+        }
+
+        h1 {
+            margin: 0;
+            font-family: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+            font-weight: 340;
+            font-variation-settings: "SOFT" 40, "WONK" 1;
+            font-size: clamp(4.5rem, 11vw, 9rem);
+            line-height: 0.9;
+            letter-spacing: -0.03em;
+        }
+
+        p {
+            margin: 1.1rem 0 0;
+            font-size: 1.1rem;
+        }
+
+        .dim {
+            color: var(--dim);
+        }
+
+        @media (max-width: 760px) {
+            main {
+                left: var(--gutter);
+                bottom: 2.2rem;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <p>Nothing here. Head to <a href="https://sripaad.com/">sripaad.com</a>.</p>
+    <canvas aria-hidden="true"></canvas>
+    <a class="corner" href="https://sripaad.com/">sripaad.com</a>
+    <main>
+        <h1>404</h1>
+        <p>The orange dot took a wrong turn. <span class="dim">Nothing lives at this address.</span></p>
+        <p><a href="https://sripaad.com/">Back to sripaad.com</a></p>
+    </main>
+
+    <script>
+        // A vortex of dots: they spiral inward across a flat disc, speed up
+        // near the core, and are stretched out along the axis.
+        (function () {
+            var canvas = document.querySelector('canvas'), ctx = canvas.getContext('2d');
+            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var W = 0, H = 0, S = 1, cx = 0, cy = 0, N = 0;
+            var r, th, z, life;
+            var tiltX = 0.42, lean = 0.1, aimX = 0.42, aimLean = 0.1;
+            var PULL = 0.42, SPIN = 0.34, CORE = 0.05, DT = 1 / 60;
+
+            function seed(i) {
+                r[i] = 0.55 + Math.random() * 0.6;
+                th[i] = Math.random() * 6.2832;
+                // a thin disc, so the lines fan out above and below as they are stretched
+                z[i] = (Math.random() + Math.random() + Math.random() - 1.5) * 0.045;
+                if (Math.abs(z[i]) < 0.002) z[i] = z[i] < 0 ? -0.002 : 0.002;
+                life[i] = 0;
+            }
+
+            function step(i) {
+                var q = r[i] * r[i];
+                th[i] += SPIN * (1 - Math.exp(-q / CORE)) / q * DT;
+                r[i] -= PULL * 0.5 * r[i] * DT;
+                z[i] += PULL * z[i] * DT;
+                life[i]++;
+                if (Math.abs(z[i]) > 1.05 || r[i] < 0.012) seed(i);
+            }
+
+            function draw() {
+                var sx = Math.sin(tiltX), cxr = Math.cos(tiltX), sl = Math.sin(lean), cl = Math.cos(lean);
+                var ex = 0, ey = 0;
+                // a short tail behind each dot shows which way it is turning
+                ctx.globalAlpha = 1; ctx.fillStyle = 'rgba(12, 13, 16, 0.2)'; ctx.fillRect(0, 0, W, H);
+                ctx.fillStyle = '#ECE8E0';
+                for (var i = 0; i < N; i++) {
+                    step(i);
+                    var x = Math.cos(th[i]) * r[i], y = Math.sin(th[i]) * r[i], h = z[i];
+                    // tip the disc towards the viewer, then lean the axis a little
+                    var vy = -h * cxr + y * sx, depth = h * sx + y * cxr;
+                    var X = x * cl - vy * sl, Y = x * sl + vy * cl;
+                    var k = 1 / (1 + depth * 0.22);
+                    var qx = cx + X * S * k, qy = cy + Y * S * k;
+                    if (i === 0) { ex = qx; ey = qy; continue; }
+                    var edge = Math.min(1, life[i] / 40) * Math.min(1, (1.05 - Math.abs(h)) / 0.3);
+                    var a = Math.max(0, edge) * (0.35 + 0.55 * k) * (r[i] > 0.8 ? (1.15 - r[i]) / 0.35 : 1);
+                    if (a < 0.02) continue;
+                    var d = 1.7 * k;
+                    ctx.globalAlpha = a;
+                    ctx.fillRect(qx - d / 2, qy - d / 2, d, d);
+                }
+                // the one orange dot from the home page, caught in it too
+                ctx.globalAlpha = 1;
+                ctx.fillStyle = '#F08A3C';
+                ctx.beginPath(); ctx.arc(ex, ey, 3.2, 0, 6.2832); ctx.fill();
+            }
+
+            function size() {
+                var dpr = Math.min(window.devicePixelRatio || 1, 2);
+                W = window.innerWidth; H = window.innerHeight;
+                canvas.width = W * dpr; canvas.height = H * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                var narrow = W < 760;
+                S = Math.min(W * (narrow ? 0.62 : 0.4), H * (narrow ? 0.34 : 0.42));
+                cx = W * (narrow ? 0.5 : 0.62); cy = H * (narrow ? 0.36 : 0.48);
+                N = narrow ? 1500 : 2600;
+                r = new Float32Array(N); th = new Float32Array(N); z = new Float32Array(N);
+                life = new Float32Array(N);
+                for (var i = 0; i < N; i++) {
+                    seed(i);
+                    // start every particle part-way through its journey
+                    for (var k = Math.random() * 520 | 0; k > 0; k--) step(i);
+                    life[i] = 40;
+                }
+                ctx.fillStyle = '#0C0D10'; ctx.fillRect(0, 0, W, H);
+                for (var f = 0; f < 24; f++) draw();
+            }
+
+            function loop() {
+                tiltX += (aimX - tiltX) * 0.04; lean += (aimLean - lean) * 0.04;
+                draw();
+                if (!document.hidden) requestAnimationFrame(loop);
+            }
+
+            window.addEventListener('resize', size);
+            window.addEventListener('pointermove', function (ev) {
+                aimX = 0.42 + (ev.clientY / H - 0.5) * 0.3;
+                aimLean = 0.1 + (ev.clientX / W - 0.5) * 0.24;
+            });
+            document.addEventListener('visibilitychange', function () { if (!document.hidden && !reduce) requestAnimationFrame(loop); });
+
+            size();
+            if (!reduce) requestAnimationFrame(loop);
+        })();
+    </script>
 </body>
+
 </html>
