@@ -7,14 +7,14 @@
     <script>(function () { function drop() { if (location.hash === "#story") history.replaceState(null, "", location.pathname + location.search); } drop(); addEventListener("hashchange", drop); })();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sripaad Srinivasan · AI Engineer, London</title>
-    <meta name="description" content="Sripaad Srinivasan, founding AI engineer at OpenHuman in London. Multi-agent simulation, privacy-preserving AI and compact language models.">
+    <meta name="description" content="Sripaad Srinivasan, AI engineer in London. Models of language and models of behaviour. Founding AI Engineer at OpenHuman, previously Saturn (YC).">
     <meta name="color-scheme" content="dark">
     <meta name="theme-color" content="#0C0D10">
     <link rel="canonical" href="https://sripaad.com/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sripaad.com/">
     <meta property="og:title" content="Sripaad Srinivasan">
-    <meta property="og:description" content="Founding AI engineer at OpenHuman in London. I build simulated customers for pricing and growth decisions.">
+    <meta property="og:description" content="Models of language. Models of behaviour. Founding AI Engineer at OpenHuman, previously Saturn (YC). Open-source models with 15M+ downloads.">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:site" content="@sripaad_">
     <script type="application/ld+json">
@@ -38,7 +38,7 @@
             "@type": "CollegeOrUniversity",
             "name": "Royal Holloway, University of London"
         },
-        "description": "Founding AI engineer at OpenHuman in London. Multi-agent simulation, privacy-preserving AI and compact language models.",
+        "description": "AI engineer in London working on models of language and models of behaviour. Founding AI Engineer at OpenHuman, previously Saturn (YC). Open-source models with 15M+ downloads.",
         "sameAs": [
             "https://www.linkedin.com/in/sripaad-srinivasan",
             "https://github.com/Sripaad",
@@ -180,6 +180,7 @@
 
         .lead h1 span {
             display: block;
+            white-space: nowrap;
         }
 
         .sub {
@@ -343,7 +344,12 @@
             padding: 0.66rem 0;
             border-bottom: 1px solid var(--rule);
             text-decoration: none;
-            transition: background-color 0.25s var(--ease), color 0.25s var(--ease), padding 0.5s var(--ease);
+            transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+        }
+
+        .row > span,
+        .row .end > span {
+            transition: transform 0.5s var(--ease);
         }
 
         .row .end {
@@ -365,9 +371,28 @@
         a.row:focus-visible {
             background: var(--light);
             color: var(--night);
-            padding-left: 0.9rem;
-            padding-right: 0.9rem;
             outline: none;
+        }
+
+        /* on hover the text slides inwards; transforms keep the row's height */
+        a.row:hover > :first-child,
+        a.row:focus-visible > :first-child {
+            transform: translateX(0.9rem);
+        }
+
+        a.row:hover > :nth-child(2),
+        a.row:focus-visible > :nth-child(2) {
+            transform: translateX(0.3rem);
+        }
+
+        a.row:hover .end > :first-child:not(:only-child),
+        a.row:focus-visible .end > :first-child:not(:only-child) {
+            transform: translateX(-0.3rem);
+        }
+
+        a.row:hover .end > :last-child,
+        a.row:focus-visible .end > :last-child {
+            transform: translateX(-0.9rem);
         }
 
         .hi {
@@ -411,6 +436,8 @@
 
         @media (prefers-reduced-motion: reduce) {
             .row,
+            .row > span,
+            .row .end > span,
             .js .hint {
                 transition: none;
             }
@@ -433,6 +460,14 @@
             }
         }
 
+        /* between phone and wide desktop the Experience descriptions need
+           more room than the role and company columns */
+        @media (min-width: 761px) and (max-width: 1320px) {
+            #work .row {
+                grid-template-columns: minmax(0, 0.85fr) minmax(0, 0.85fr) minmax(0, 1.7fr);
+            }
+        }
+
         @media (max-width: 760px) {
             .js .chapter {
                 left: var(--gutter);
@@ -448,12 +483,21 @@
                 width: 92vw;
             }
 
-            .corner nav a:first-child {
-                display: none;
-            }
-
             .js .hint {
                 bottom: 3.2rem;
+            }
+
+            /* each half of the headline stays on its own line */
+            .lead h1 {
+                font-size: clamp(1.9rem, 9.4vw, 2.7rem);
+            }
+
+            .corner nav {
+                gap: 1.1rem;
+            }
+
+            .corner .wide {
+                display: none;
             }
 
             .hello {
@@ -480,6 +524,11 @@
                 color: inherit;
             }
 
+            a.row:hover > :nth-child(2),
+            a.row:focus-visible > :nth-child(2) {
+                transform: translateX(0.9rem);
+            }
+
             .row .end > :first-child:not(:only-child) {
                 display: none;
             }
@@ -497,7 +546,7 @@
                 <div class="corner">
                     <a href="/">sripaad.com</a>
                     <nav aria-label="Sections">
-                        <a href="#hello">Skip the story</a>
+                        <a href="#hello">Skip<span class="wide"> the story</span></a>
                         <a href="#work">Work</a>
                         <a href="#hi">Contact</a>
                     </nav>
@@ -505,8 +554,8 @@
 
                 <div class="chapter lead">
                     <p class="eyebrow">Sripaad Srinivasan<span class="dim">AI Engineer, London</span></p>
-                    <h1 class="serif"><span>Customer decisions,</span> <span>simulated.</span></h1>
-                    <p class="sub">Founding AI Engineer at OpenHuman. Previously Saturn (Y Combinator). Maintainer of open-source privacy models with 15M+ downloads.</p>
+                    <h1 class="serif"><span>Models of language.</span> <span>Models of behaviour.</span></h1>
+                    <p class="sub">Founding AI Engineer at OpenHuman. Previously Saturn (YC). Open-source models with 15M+ downloads.</p>
                 </div>
 
                 <div class="chapter">
@@ -554,7 +603,7 @@
                     <p class="line serif">Purpose-built models trained on personalised user behaviour, solving the commercial problems, built for real-world inference.</p>
                 </div>
 
-                <p class="hint" aria-hidden="true">Scroll</p>
+                <p class="hint" aria-hidden="true">Scroll ↓</p>
             </div>
         </section>
 
@@ -599,7 +648,7 @@
         </section>
 
         <section class="list" id="made">
-            <h2 class="serif">Selected work</h2>
+            <h2 class="serif">Dots</h2>
             <ul>
                 <li><a class="row" href="https://huggingface.co/Isotonic">
                         <span>PII detection models</span>
@@ -951,6 +1000,7 @@
                 // each formation holds for a while, then hands over
                 var e = ease((f - 0.3) / 0.45);
                 ctx.clearRect(0, 0, W, H);
+                trace(snap);
                 for (var i = 0; i < N; i++) {
                     var p = P[i];
                     var m = ease(e * 1.5 - p.lag * 0.5);
@@ -965,6 +1015,33 @@
                     ctx.fillStyle = c > 0.5 ? EMBER : LIGHT;
                     if (s > 2.6) { ctx.beginPath(); ctx.arc(p.x, p.y + wob, s, 0, 6.2832); ctx.fill(); }
                     else ctx.fillRect(p.x - s / 2, p.y + wob - s / 2, s, s);
+                }
+                ctx.globalAlpha = 1;
+            }
+
+            // The path the orange dot has just travelled, drawn on the opening
+            // screen only. It starts again whenever the dot jumps.
+            var trail = [], TRAIL = 150;
+            function trace(snap) {
+                var p = P[0];
+                if (snap || !p || pos > 0.6) { trail.length = 0; return; }
+                var n = trail.length;
+                if (n && Math.abs(trail[n - 2] - p.x) + Math.abs(trail[n - 1] - p.y) > 40) trail.length = 0;
+                trail.push(p.x, p.y);
+                if (trail.length > TRAIL * 2) trail.splice(0, 2);
+                n = trail.length / 2;
+                if (n < 3) return;
+                var fade = 1 - pos / 0.6;
+                ctx.strokeStyle = EMBER;
+                ctx.lineWidth = 1.5;
+                ctx.lineCap = 'round';
+                // drawn in short runs so the far end fades out
+                for (var k = 1; k < n; k++) {
+                    ctx.globalAlpha = 0.8 * fade * (k / n) * (k / n);
+                    ctx.beginPath();
+                    ctx.moveTo(trail[k * 2 - 2], trail[k * 2 - 1]);
+                    ctx.lineTo(trail[k * 2], trail[k * 2 + 1]);
+                    ctx.stroke();
                 }
                 ctx.globalAlpha = 1;
             }
