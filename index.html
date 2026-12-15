@@ -96,8 +96,7 @@
         /* ---------- the story: a tall track with one pinned stage ---------- */
 
         .stage canvas,
-        .hint,
-        .tally {
+        .hint {
             display: none;
         }
 
@@ -239,8 +238,7 @@
             transform: translate(-50%, calc(-50% + var(--shift, 0px)));
         }
 
-        .js .hint,
-        .js .tally {
+        .js .hint {
             display: block;
             position: absolute;
             bottom: 1.3rem;
@@ -255,18 +253,7 @@
             text-align: center;
         }
 
-        .js .tally {
-            left: var(--gutter);
-            font-variant-numeric: tabular-nums;
-        }
-
-        .tally b {
-            font-weight: 500;
-            color: var(--light);
-        }
-
-        .js .past-intro .hint,
-        .js .past-intro .tally {
+        .js .past-intro .hint {
             opacity: 0;
         }
 
@@ -393,8 +380,7 @@
 
         @media (prefers-reduced-motion: reduce) {
             .row,
-            .js .hint,
-            .js .tally {
+            .js .hint {
                 transition: none;
             }
         }
@@ -504,7 +490,7 @@
 
                 <div class="chapter">
                     <p class="when"><b>2023</b><span class="dim">Royal Holloway, London</span></p>
-                    <p class="line serif">Moved to the UK for an MSc in Artificial Intelligence. My dissertation model, FocusNet, outperformed ChatGPT at zero-shot entity recognition.</p>
+                    <p class="line serif">Moved to the UK for an MSc in Artificial Intelligence. My dissertation model, FocusNet, outperformed GPT-4o series of models at zero-shot entity recognition.</p>
                     <p class="tags">Distinction, top 5% of cohort, on a scholarship. 62.6 F1 against 47.5.</p>
                 </div>
 
@@ -516,7 +502,7 @@
 
                 <div class="chapter">
                     <p class="when"><b>2024</b><span class="dim">SilkWork</span></p>
-                    <p class="line serif">Co-founded SilkWork, an AI platform for remote hiring, and led its product and engineering as CTO.</p>
+                    <p class="line serif">Co-founded SilkWork, an AI platform for remote hiring, and led its product and engineering.</p>
                     <p class="tags">Selected for Accelerate Cambridge at Cambridge Judge Business School.</p>
                 </div>
 
@@ -534,11 +520,10 @@
 
                 <div class="chapter">
                     <p class="when"><b>Next</b><span class="dim">From London</span></p>
-                    <p class="line serif">Models of how people make commercial decisions, grounded in what they do rather than what they say.</p>
+                    <p class="line serif">Purpose-built models trained on personalised user behaviour, solving the commercial problems, built for real-world inference.</p>
                 </div>
 
-                <p class="tally" aria-hidden="true"><b id="entered">0</b> simulated visitors, <b id="made">0%</b> made it across</p>
-                <p class="hint" aria-hidden="true">Scroll for the story</p>
+                <p class="hint" aria-hidden="true">Scroll</p>
             </div>
         </section>
 
@@ -557,7 +542,7 @@
                 <li><a class="row" href="https://openhumanlab.com">
                         <span>Founding AI Engineer</span>
                         <span>OpenHuman</span>
-                        <span class="end"><span>Simulated customers for growth decisions</span><span>2026 to now</span></span>
+                        <span class="end"><span>Simulated customers for growth decisions</span><span>Current</span></span>
                     </a></li>
                 <li><a class="row" href="https://www.saturnos.com/">
                         <span>Founding AI Engineer</span>
@@ -565,14 +550,9 @@
                         <span class="end"><span>Suitability letters for UK advice firms</span><span>2025 to 2026</span></span>
                     </a></li>
                 <li><a class="row" href="https://www.silkwork.uk/">
-                        <span>Co-founder and CTO</span>
+                        <span>Cofounder</span>
                         <span>SilkWork</span>
                         <span class="end"><span>AI for hiring, Accelerate Cambridge</span><span>2024 to 2025</span></span>
-                    </a></li>
-                <li><a class="row" href="https://www.ai4privacy.com/">
-                        <span>Intern</span>
-                        <span>Ai4Privacy</span>
-                        <span class="end"><span>Open privacy datasets and models</span><span>2024</span></span>
                     </a></li>
                 <li><div class="row">
                         <span>MSc Artificial Intelligence</span>
@@ -661,8 +641,6 @@
             var canvas = stage.querySelector('canvas');
             var chapters = Array.prototype.slice.call(stage.querySelectorAll('.chapter'));
             var title = stage.querySelector('.lead h1');
-            var elEntered = document.getElementById('entered');
-            var elMade = document.getElementById('made');
             var ctx = canvas.getContext('2d');
             var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             var LIGHT = '#ECE8E0', EMBER = '#F08A3C';
@@ -875,10 +853,6 @@
             function live() {
                 if (pos < 1.05 || pos > STEPS - 2.05) {
                     simulate();
-                    if (tick % 12 === 0) {
-                        elEntered.textContent = entered.toLocaleString('en-GB');
-                        elMade.textContent = (made ? Math.round(made / (made + quit) * 100) : 0) + '%';
-                    }
                 }
                 if (pos > RINGS - 1 && pos < RINGS + 1) {
                     var f = forms[RINGS], turn = clock * 0.00007;
@@ -898,7 +872,7 @@
             function measure() {
                 var dpr = Math.min(window.devicePixelRatio || 1, 2);
                 // a resize that leaves the stage as it was (a phone toolbar showing
-                // or hiding, fonts arriving) keeps the dots and the tally running
+                // or hiding, fonts arriving) keeps the dots running
                 if (N && stage.clientWidth === W && stage.clientHeight === H && dpr === DPR) { read(); return; }
                 // the track's height follows the window, so on a resize or rotation
                 // put the reader back on the chapter they were reading
