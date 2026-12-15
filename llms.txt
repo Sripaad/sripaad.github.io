@@ -1,6 +1,6 @@
 # Sripaad Srinivasan
 
-> AI engineer based in London. Founding AI Engineer at OpenHuman, building simulated customers that let growth teams test pricing, paywalls and offers before committing live traffic. Previously Founding AI Engineer at Saturn (Y Combinator). Maintainer of open-source models that detect and mask personal data, downloaded more than 15 million times.
+> AI engineer based in London, working on models of language and models of behaviour. Founding AI Engineer at OpenHuman, building simulated customers that let growth teams test pricing, paywalls and offers before committing live traffic. Previously Founding AI Engineer at Saturn (Y Combinator). Maintainer of open-source models that detect and mask personal data, downloaded more than 15 million times.
 
 This is the personal site of Sripaad Srinivasan: https://sripaad.com/
 
