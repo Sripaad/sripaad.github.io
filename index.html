@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sripaad.com/">
     <meta property="og:title" content="Sripaad Srinivasan">
-    <meta property="og:description" content="Founding AI engineer at OpenHuman in London. I build AI that simulates how customers decide.">
+    <meta property="og:description" content="Founding AI engineer at OpenHuman in London. I build AI that simulates customer decisions.">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:site" content="@sripaad_">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%230C0D10'/><circle cx='8' cy='8' r='2.6' fill='%23F08A3C'/></svg>">
@@ -234,11 +234,6 @@
             font-variant-numeric: tabular-nums;
         }
 
-        .js .tally.right {
-            left: auto;
-            right: var(--gutter);
-        }
-
         .tally b {
             font-weight: 500;
             color: var(--light);
@@ -252,7 +247,8 @@
         /* ---------- after the story: plain sections ---------- */
 
         main > section:not(.story) {
-            padding: 0 var(--gutter);
+            padding-left: var(--gutter);
+            padding-right: var(--gutter);
         }
 
         .hello {
@@ -310,6 +306,10 @@
             display: flex;
             justify-content: space-between;
             gap: 1rem;
+        }
+
+        .row .end > :only-child {
+            margin-left: auto;
         }
 
         .row .end > :last-child {
@@ -388,7 +388,6 @@
                 width: 92vw;
             }
 
-            .js .tally.right,
             .corner nav a:first-child {
                 display: none;
             }
@@ -421,7 +420,7 @@
                 color: inherit;
             }
 
-            .row .end > :first-child {
+            .row .end > :first-child:not(:only-child) {
                 display: none;
             }
         }
@@ -445,7 +444,7 @@
                 </div>
 
                 <div class="chapter lead">
-                    <h1 class="serif"><span>Sripaad Srinivasan</span> <span>builds AI that simulates</span> <span>how customers decide.</span></h1>
+                    <h1 class="serif"><span>Sripaad Srinivasan</span> <span>builds AI that simulates</span> <span>customer decisions</span></h1>
                 </div>
 
                 <div class="chapter">
@@ -497,12 +496,10 @@
                 <div class="chapter">
                     <p class="when"><b>Next</b><span class="dim">From London</span></p>
                     <p class="line serif">Models that learn how people really decide, not what they say they will do.</p>
-                    <p class="tags">That is the story so far. The plain version is below.</p>
                 </div>
 
                 <p class="tally" aria-hidden="true"><b id="entered">0</b> simulated visitors, <b id="made">0%</b> made it across</p>
                 <p class="hint" aria-hidden="true">Scroll for the story</p>
-                <p class="tally right" aria-hidden="true">Your cursor is in their way</p>
             </div>
         </section>
 
@@ -557,27 +554,27 @@
                 <li><a class="row" href="https://huggingface.co/Isotonic">
                         <span>PII detection models</span>
                         <span>Four models, up to 54 PII classes, 15M+ downloads</span>
-                        <span class="end"><span></span><span>Hugging Face</span></span>
+                        <span class="end"><span>Hugging Face</span></span>
                     </a></li>
                 <li><div class="row">
                         <span>FocusNet</span>
                         <span>Compact zero-shot entity recognition</span>
-                        <span class="end"><span></span><span>MSc dissertation</span></span>
+                        <span class="end"><span>MSc dissertation</span></span>
                     </div></li>
                 <li><a class="row" href="https://github.com/Sripaad/ai4privacy">
                         <span>ai4privacy</span>
                         <span>Training code for the PII models</span>
-                        <span class="end"><span></span><span>GitHub</span></span>
+                        <span class="end"><span>GitHub</span></span>
                     </a></li>
                 <li><a class="row" href="https://github.com/Sripaad/GDPR-RAG">
                         <span>GDPR-RAG</span>
                         <span>Retrieval and evals over the GDPR articles</span>
-                        <span class="end"><span></span><span>GitHub</span></span>
+                        <span class="end"><span>GitHub</span></span>
                     </a></li>
                 <li><a class="row" href="https://github.com/Sripaad/MinHash-LSH-Deduplicate">
                         <span>MinHash LSH</span>
                         <span>Near-duplicate removal for datasets</span>
-                        <span class="end"><span></span><span>GitHub</span></span>
+                        <span class="end"><span>GitHub</span></span>
                     </a></li>
             </ul>
         </section>
@@ -944,10 +941,27 @@
                 if (!reduce && !running && visible && !document.hidden) { running = true; requestAnimationFrame(loop); }
             }
 
+            // When scrolling stops part-way between two chapters, glide to the
+            // nearer one so the dots always rest on a finished formation.
+            var idle = 0, held = false;
+            function rest() {
+                if (held) return;
+                var b = story.getBoundingClientRect(), span = story.offsetHeight - H;
+                if (span <= 0 || b.top > 0 || b.bottom < H - 2) return;
+                var y = window.scrollY + b.top + Math.round(target) / (STEPS - 1) * span;
+                if (Math.abs(y - window.scrollY) < 2) return;
+                window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+            }
+            function queueRest() { clearTimeout(idle); idle = setTimeout(rest, 170); }
+
             window.addEventListener('scroll', function () {
                 read();
                 if (reduce) { pos = target; live(); settle(); }
+                queueRest();
             }, { passive: true });
+            window.addEventListener('touchstart', function () { held = true; }, { passive: true });
+            window.addEventListener('touchend', function () { held = false; queueRest(); }, { passive: true });
+            window.addEventListener('touchcancel', function () { held = false; queueRest(); }, { passive: true });
             window.addEventListener('resize', measure);
             if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
             stage.addEventListener('pointermove', function (ev) {
