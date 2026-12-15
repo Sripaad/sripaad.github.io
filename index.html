@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <script>if (location.hostname === "sripaad.github.io") location.replace("https://sripaad.com" + location.pathname + location.search + location.hash);</script>
-    <script>if (location.hash === "#story") history.replaceState(null, "", location.pathname + location.search);</script>
+    <script>(function () { function drop() { if (location.hash === "#story") history.replaceState(null, "", location.pathname + location.search); } drop(); addEventListener("hashchange", drop); })();</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sripaad Srinivasan</title>
     <meta name="description" content="Sripaad Srinivasan, founding AI engineer at OpenHuman in London. Multi-agent simulation, privacy-preserving AI and compact language models.">
