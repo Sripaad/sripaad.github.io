@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sripaad.com/">
     <meta property="og:title" content="Sripaad Srinivasan">
-    <meta property="og:description" content="Founding AI engineer at OpenHuman in London. I build AI that simulates customer decisions.">
+    <meta property="og:description" content="Founding AI engineer at OpenHuman in London. I build simulated customers for pricing and growth decisions.">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:site" content="@sripaad_">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%230C0D10'/><circle cx='8' cy='8' r='2.6' fill='%23F08A3C'/></svg>">
@@ -125,14 +125,38 @@
             max-width: 36rem;
         }
 
+        .eyebrow {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.2rem 0.9rem;
+            width: fit-content;
+            margin: 0 auto 1.5rem;
+            font-size: 1.05rem;
+            font-weight: 500;
+        }
+
+        .eyebrow .dim {
+            font-weight: 400;
+        }
+
         .lead h1 {
-            font-size: clamp(2.2rem, 5.1vw, 4.7rem);
-            line-height: 1.03;
-            letter-spacing: -0.022em;
+            font-size: clamp(2.7rem, 7.4vw, 7rem);
+            line-height: 0.98;
+            letter-spacing: -0.028em;
         }
 
         .lead h1 span {
             display: block;
+        }
+
+        .sub {
+            max-width: 34rem;
+            margin: 1.7rem auto 0;
+            color: var(--dim);
+            font-size: clamp(1rem, 1.25vw, 1.15rem);
+            line-height: 1.45;
+            text-wrap: balance;
         }
 
         .when {
@@ -280,50 +304,131 @@
             color: var(--ember);
         }
 
-        .list {
-            padding-bottom: clamp(3.5rem, 10vh, 6.5rem);
-        }
-
-        .list h2 {
-            font-size: clamp(2rem, 3.4vw, 3rem);
-            line-height: 1.05;
-            padding-bottom: 1.4rem;
-            border-bottom: 1px solid var(--rule);
-        }
-
-        .row {
+        .band {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
-            column-gap: var(--gutter);
+            gap: 1.5rem var(--gutter);
+            padding-top: clamp(3rem, 9vh, 6rem);
+            padding-bottom: clamp(3rem, 9vh, 6rem);
+            border-top: 1px solid var(--rule);
+        }
+
+        .band h2 {
+            color: var(--dim);
+            align-self: start;
+            position: sticky;
+            top: 1.4rem;
+        }
+
+        .band > :last-child {
+            grid-column: 2 / 4;
+        }
+
+        /* experience: one employer per line, set large */
+        .job {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
             align-items: baseline;
-            padding: 0.66rem 0;
+            gap: 0.35rem 1.5rem;
+            padding: 1.5rem 0;
             border-bottom: 1px solid var(--rule);
             text-decoration: none;
-            transition: background-color 0.25s var(--ease), color 0.25s var(--ease), padding 0.5s var(--ease);
         }
 
-        .row .end {
-            display: flex;
-            justify-content: space-between;
-            gap: 1rem;
+        .jobs li:first-child .job {
+            padding-top: 0;
         }
 
-        .row .end > :only-child {
-            margin-left: auto;
+        .job .org {
+            font-size: clamp(1.9rem, 3.5vw, 3.2rem);
+            line-height: 1.02;
+            transition: color 0.25s var(--ease), transform 0.45s var(--ease);
         }
 
-        .row .end > :last-child {
+        .job .yrs {
+            color: var(--dim);
             white-space: nowrap;
             font-variant-numeric: tabular-nums;
         }
 
-        a.row:hover,
-        a.row:focus-visible {
-            background: var(--light);
-            color: var(--night);
-            padding-left: 0.9rem;
-            padding-right: 0.9rem;
-            outline: none;
+        .job .role {
+            grid-column: 1 / -1;
+            color: var(--dim);
+            max-width: 34rem;
+        }
+
+        .job .role b {
+            font-weight: 500;
+            color: var(--light);
+        }
+
+        a.job:hover .org,
+        a.job:focus-visible .org {
+            color: var(--ember);
+            transform: translateX(0.5rem);
+        }
+
+        /* selected work and recognition: cards */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1rem;
+        }
+
+        .card {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            min-height: 100%;
+            padding: 1.3rem 1.4rem 1.2rem;
+            border: 1px solid var(--rule);
+            border-radius: 0.9rem;
+            text-decoration: none;
+            transition: border-color 0.25s var(--ease), background-color 0.25s var(--ease);
+        }
+
+        .card h3 {
+            font-size: 1.55rem;
+            line-height: 1.1;
+        }
+
+        .card p {
+            color: var(--dim);
+        }
+
+        .card .foot {
+            margin-top: auto;
+            padding-top: 1rem;
+            color: var(--light);
+            font-size: 0.95rem;
+        }
+
+        a.card:hover,
+        a.card:focus-visible {
+            border-color: var(--ember);
+            background: rgba(236, 232, 224, 0.04);
+        }
+
+        .card.wide {
+            grid-column: 1 / -1;
+            flex-direction: row;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        .card.wide > div {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            max-width: 26rem;
+        }
+
+        .card .figure {
+            font-size: clamp(3rem, 7vw, 6rem);
+            line-height: 0.85;
+            color: var(--light);
+            white-space: nowrap;
         }
 
         .hi {
@@ -366,7 +471,8 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .row,
+            .job .org,
+            .card,
             .js .hint,
             .js .tally {
                 transition: none;
@@ -406,22 +512,26 @@
                 padding-top: 1.2rem;
             }
 
-            .row {
-                grid-template-columns: minmax(0, 1fr) auto;
+            .band {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
             }
 
-            .row > :nth-child(2) {
-                grid-column: 1;
-                grid-row: 2;
-                color: var(--dim);
+            .band h2 {
+                position: static;
             }
 
-            a.row:hover > :nth-child(2) {
-                color: inherit;
+            .band > :last-child {
+                grid-column: auto;
             }
 
-            .row .end > :first-child:not(:only-child) {
-                display: none;
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .card.wide {
+                flex-direction: column-reverse;
+                align-items: flex-start;
             }
         }
     </style>
@@ -444,7 +554,9 @@
                 </div>
 
                 <div class="chapter lead">
-                    <h1 class="serif"><span>Sripaad Srinivasan</span> <span>builds AI that simulates</span> <span>customer decisions</span></h1>
+                    <p class="eyebrow">Sripaad Srinivasan<span class="dim">AI Engineer, London</span></p>
+                    <h1 class="serif"><span>Customer decisions,</span> <span>simulated.</span></h1>
+                    <p class="sub">Founding AI Engineer at OpenHuman. Previously Saturn (Y Combinator). Maintainer of open-source privacy models with 15M+ downloads.</p>
                 </div>
 
                 <div class="chapter">
@@ -506,85 +618,88 @@
             </div>
         </section>
 
-        <section class="list" id="work">
-            <h2 class="serif">Experience</h2>
-            <ol>
-                <li><a class="row" href="https://openhumanlab.com">
-                        <span>Founding AI Engineer</span>
-                        <span>OpenHuman</span>
-                        <span class="end"><span>Simulated customers for pricing and growth decisions</span><span>2026 to now</span></span>
+        <section class="band" id="work">
+            <h2>Experience</h2>
+            <ol class="jobs">
+                <li><a class="job" href="https://openhumanlab.com">
+                        <span class="org serif">OpenHuman</span>
+                        <span class="yrs">2026 to now</span>
+                        <span class="role"><b>Founding AI Engineer.</b> Simulated customers for pricing, paywall and growth decisions.</span>
                     </a></li>
-                <li><a class="row" href="https://www.saturnos.com/">
-                        <span>Founding AI Engineer</span>
-                        <span>Saturn (Y Combinator)</span>
-                        <span class="end"><span>Suitability letters for UK advice firms</span><span>2025 to 2026</span></span>
+                <li><a class="job" href="https://www.saturnos.com/">
+                        <span class="org serif">Saturn</span>
+                        <span class="yrs">2025 to 2026</span>
+                        <span class="role"><b>Founding AI Engineer.</b> Suitability letters for UK financial advice firms. Y Combinator.</span>
                     </a></li>
-                <li><a class="row" href="https://www.silkwork.uk/">
-                        <span>Co-founder and CTO</span>
-                        <span>SilkWork</span>
-                        <span class="end"><span>AI for hiring, Accelerate Cambridge</span><span>2024 to 2025</span></span>
+                <li><a class="job" href="https://www.silkwork.uk/">
+                        <span class="org serif">SilkWork</span>
+                        <span class="yrs">2024 to 2025</span>
+                        <span class="role"><b>Co-founder and CTO.</b> An AI platform for remote hiring, selected for Accelerate Cambridge.</span>
                     </a></li>
-                <li><a class="row" href="https://www.ai4privacy.com/">
-                        <span>Intern</span>
-                        <span>Ai4Privacy</span>
-                        <span class="end"><span>Open privacy datasets and models</span><span>2024</span></span>
+                <li><a class="job" href="https://www.ai4privacy.com/">
+                        <span class="org serif">Ai4Privacy</span>
+                        <span class="yrs">2024</span>
+                        <span class="role"><b>Intern.</b> Open privacy datasets and models.</span>
                     </a></li>
-                <li><div class="row">
-                        <span>MSc Artificial Intelligence</span>
-                        <span>Royal Holloway, University of London</span>
-                        <span class="end"><span>Distinction, top 5% of cohort</span><span>2023 to 2024</span></span>
+                <li><div class="job">
+                        <span class="org serif">Royal Holloway</span>
+                        <span class="yrs">2023 to 2024</span>
+                        <span class="role"><b>MSc Artificial Intelligence.</b> University of London. Distinction, top 5% of cohort.</span>
                     </div></li>
-                <li><a class="row" href="https://www.zoho.com/">
-                        <span>Member of Technical Staff</span>
-                        <span>Zoho</span>
-                        <span class="end"><span>Production NLP, 250k+ requests a day</span><span>2021 to 2023</span></span>
+                <li><a class="job" href="https://www.zoho.com/">
+                        <span class="org serif">Zoho</span>
+                        <span class="yrs">2021 to 2023</span>
+                        <span class="role"><b>Member of Technical Staff.</b> Production language models serving 250k+ requests a day.</span>
                     </a></li>
             </ol>
         </section>
 
-        <section class="list" id="made">
-            <h2 class="serif">Selected work</h2>
-            <ul>
-                <li><a class="row" href="https://huggingface.co/Isotonic">
-                        <span>PII detection models</span>
-                        <span>Four models, up to 54 PII classes, 15M+ downloads</span>
-                        <span class="end"><span>Hugging Face</span></span>
+        <section class="band" id="made">
+            <h2>Selected work</h2>
+            <ul class="cards">
+                <li style="grid-column: 1 / -1"><a class="card wide" href="https://huggingface.co/Isotonic">
+                        <div>
+                            <h3 class="serif">PII detection models</h3>
+                            <p>Four open-source models that detect and mask up to 54 categories of personal data, in four languages.</p>
+                            <span class="foot">Hugging Face</span>
+                        </div>
+                        <span class="figure serif" aria-label="More than 15 million downloads">15M+</span>
                     </a></li>
-                <li><div class="row">
-                        <span>FocusNet</span>
-                        <span>Compact zero-shot entity recognition</span>
-                        <span class="end"><span>MSc dissertation</span></span>
+                <li><div class="card">
+                        <h3 class="serif">FocusNet</h3>
+                        <p>Compact zero-shot entity recognition. 62.6 F1 against 47.5 for ChatGPT.</p>
+                        <span class="foot">MSc dissertation</span>
                     </div></li>
-                <li><a class="row" href="https://github.com/Sripaad/ai4privacy">
-                        <span>ai4privacy</span>
-                        <span>Training code for the PII models</span>
-                        <span class="end"><span>GitHub</span></span>
+                <li><a class="card" href="https://github.com/Sripaad/ai4privacy">
+                        <h3 class="serif">ai4privacy</h3>
+                        <p>Training code for the PII detection models.</p>
+                        <span class="foot">GitHub</span>
                     </a></li>
-                <li><a class="row" href="https://github.com/Sripaad/GDPR-RAG">
-                        <span>GDPR-RAG</span>
-                        <span>Retrieval and evals over the GDPR articles</span>
-                        <span class="end"><span>GitHub</span></span>
+                <li><a class="card" href="https://github.com/Sripaad/GDPR-RAG">
+                        <h3 class="serif">GDPR-RAG</h3>
+                        <p>Retrieval and evaluation over the GDPR articles.</p>
+                        <span class="foot">GitHub</span>
                     </a></li>
-                <li><a class="row" href="https://github.com/Sripaad/MinHash-LSH-Deduplicate">
-                        <span>MinHash LSH</span>
-                        <span>Near-duplicate removal for datasets</span>
-                        <span class="end"><span>GitHub</span></span>
+                <li><a class="card" href="https://github.com/Sripaad/MinHash-LSH-Deduplicate">
+                        <h3 class="serif">MinHash LSH</h3>
+                        <p>Near-duplicate removal for datasets.</p>
+                        <span class="foot">GitHub</span>
                     </a></li>
             </ul>
         </section>
 
-        <section class="list" id="hackathons">
-            <h2 class="serif">Hackathons</h2>
-            <ul>
-                <li><div class="row">
-                        <span>Judge</span>
-                        <span>Future Founders Hackathon, AWS</span>
-                        <span class="end"><span>One of three judges, 11 teams</span><span>2026</span></span>
+        <section class="band" id="hackathons">
+            <h2>Recognition</h2>
+            <ul class="cards">
+                <li><div class="card">
+                        <h3 class="serif">Judge</h3>
+                        <p>Future Founders Hackathon, AWS. One of three judges assessing 11 teams.</p>
+                        <span class="foot">2026</span>
                     </div></li>
-                <li><div class="row">
-                        <span>Winner, Prize for Innovation</span>
-                        <span>Heat Geek Hackathon</span>
-                        <span class="end"><span>Winning team: AI for siting heat pumps</span><span>2024</span></span>
+                <li><div class="card">
+                        <h3 class="serif">Prize for Innovation</h3>
+                        <p>Heat Geek Hackathon. Winning team, with AI for siting heat pumps.</p>
+                        <span class="foot">2024</span>
                     </div></li>
             </ul>
         </section>
@@ -788,11 +903,11 @@
                 for (i = 0; i < N; i++) P[i] = { x: sx[i], y: sy[i], lag: r(), ph: (i >> 3) * 1.7 };
 
                 // the headline's lines, so visitors can dim as they pass behind the words
-                var h = stage.getBoundingClientRect(), t = title.getBoundingClientRect();
+                var lead = title.parentNode, h = stage.getBoundingClientRect(), t = lead.getBoundingClientRect();
                 var mid = H * (narrow ? 0.47 : 0.5) - (t.top - h.top + t.height / 2);
-                block = Array.prototype.map.call(title.querySelectorAll('span'), function (el) {
+                block = Array.prototype.map.call(lead.querySelectorAll('h1 span, p'), function (el) {
                     var q = el.getBoundingClientRect();
-                    return { x: q.left - h.left + q.width / 2, y: q.top - h.top + q.height / 2 + mid, hw: q.width / 2 + 10, hh: q.height / 2 - 2 };
+                    return { x: q.left - h.left + q.width / 2, y: q.top - h.top + q.height / 2 + mid, hw: q.width / 2 + 10, hh: q.height / 2 };
                 });
             }
 
