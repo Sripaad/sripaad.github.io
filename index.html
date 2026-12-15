@@ -6,29 +6,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sripaad Srinivasan</title>
     <meta name="description" content="Sripaad Srinivasan, founding AI engineer at OpenHuman in London. Agent systems, evaluation and privacy-preserving NLP.">
-    <meta name="theme-color" content="#EEF0EC">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0C0D10">
     <link rel="canonical" href="https://sripaad.com/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sripaad.com/">
     <meta property="og:title" content="Sripaad Srinivasan">
-    <meta property="og:description" content="Founding AI engineer at OpenHuman in London. I build AI agents that act like people.">
+    <meta property="og:description" content="Founding AI engineer at OpenHuman in London. I build crowds of simulated people.">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:site" content="@sripaad_">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23EEF0EC'/><circle cx='4' cy='8' r='1.6' fill='%23FF4D1A'/><circle cx='8' cy='5' r='1.6' fill='%23FF4D1A'/><circle cx='12' cy='9' r='1.6' fill='%23FF4D1A'/></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%230C0D10'/><circle cx='8' cy='8' r='2.6' fill='%23F08A3C'/></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0..1&family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Newsreader:opsz,wght@6..72,300..500&display=swap" rel="stylesheet">
     <style>
         :root {
-            --paper: #EEF0EC;
-            --ink: #121212;
-            --quiet: #6A6D66;
-            --rule: rgba(18, 18, 18, 0.22);
-            --agent: #FF4D1A;
-            --gutter: clamp(1rem, 1.6vw, 1.5rem);
-            --serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+            --night: #0C0D10;
+            --light: #ECE8E0;
+            --dim: #8F8C86;
+            --rule: rgba(236, 232, 224, 0.2);
+            --ember: #F08A3C;
+            --gutter: clamp(1.1rem, 2.2vw, 2rem);
+            --serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
             --sans: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
-            --mono: 'Geist Mono', ui-monospace, Menlo, monospace;
             --ease: cubic-bezier(0.33, 1, 0.68, 1);
         }
 
@@ -39,27 +39,29 @@
         }
 
         html {
-            scroll-behavior: smooth;
             -webkit-text-size-adjust: 100%;
         }
 
         body {
             margin: 0;
-            background: var(--paper);
-            color: var(--ink);
+            background: var(--night);
+            color: var(--light);
             font-family: var(--sans);
             font-size: 1rem;
-            line-height: 1.35;
+            line-height: 1.4;
             -webkit-font-smoothing: antialiased;
         }
 
         h1,
         h2,
+        h3,
         p,
         ul,
         ol {
             margin: 0;
             padding: 0;
+            font-weight: inherit;
+            font-size: inherit;
         }
 
         ul,
@@ -69,162 +71,225 @@
 
         a {
             color: inherit;
-            text-underline-offset: 0.18em;
             text-decoration-thickness: 1px;
+            text-underline-offset: 0.2em;
         }
 
         :focus-visible {
-            outline: 2px solid var(--agent);
-            outline-offset: 3px;
+            outline: 2px solid var(--ember);
+            outline-offset: 4px;
         }
 
-        .serif {
-            font-family: var(--serif);
-            font-weight: 380;
-            font-variation-settings: "SOFT" 40, "WONK" 1;
-            letter-spacing: -0.02em;
+        .dim {
+            color: var(--dim);
         }
 
-        .meta {
-            font-family: var(--mono);
-            font-size: 0.72rem;
-            line-height: 1.25;
-            letter-spacing: 0.03em;
-            text-transform: uppercase;
-        }
+        /* ---------- the story: a tall track with one pinned stage ---------- */
 
-        /* ---------- hero ---------- */
-
-        .hero {
+        .story {
             position: relative;
-            display: grid;
-            place-items: center;
+        }
+
+        .stage {
+            position: relative;
+        }
+
+        .stage canvas {
+            display: none;
+        }
+
+        .corner {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1.2rem var(--gutter);
+            font-size: 0.95rem;
+        }
+
+        .corner nav {
+            display: flex;
+            gap: 1.4rem;
+        }
+
+        .corner a {
+            text-decoration: none;
+        }
+
+        .corner a:hover {
+            text-decoration: underline;
+        }
+
+        .chapter {
+            padding: 3rem var(--gutter);
+            max-width: 34rem;
+        }
+
+        .name {
+            font-family: var(--serif);
+            font-weight: 300;
+            font-size: clamp(1.55rem, 2.7vw, 2.5rem);
+            letter-spacing: 0.16em;
+            line-height: 1.2;
+        }
+
+        .name-rule {
+            display: block;
+            position: relative;
+            width: 9rem;
+            height: 1px;
+            margin: 1.4rem 0 1.3rem;
+            background: linear-gradient(90deg, var(--rule), transparent);
+        }
+
+        .name-rule::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: -2px;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--ember);
+        }
+
+        .when {
+            display: flex;
+            align-items: baseline;
+            gap: 0.7rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .when b {
+            font-family: var(--serif);
+            font-weight: 400;
+            font-size: clamp(2rem, 3.2vw, 2.9rem);
+            line-height: 1;
+            letter-spacing: -0.01em;
+        }
+
+        .line {
+            font-family: var(--serif);
+            font-weight: 300;
+            font-size: clamp(1.4rem, 2.15vw, 2rem);
+            line-height: 1.24;
+            letter-spacing: -0.005em;
+            text-wrap: balance;
+        }
+
+        .tags {
+            margin-top: 0.9rem;
+            color: var(--dim);
+        }
+
+        .mail {
+            font-family: var(--serif);
+            font-weight: 300;
+            font-size: clamp(1.5rem, 3.3vw, 3rem);
+            line-height: 1.1;
+            overflow-wrap: anywhere;
+        }
+
+        .mail:hover {
+            color: var(--ember);
+        }
+
+        .hint {
+            display: none;
+        }
+
+        /* pinned, scroll-driven version: only when the script is running */
+        .js .story {
+            height: 760vh;
+        }
+
+        .js .stage {
+            position: sticky;
+            top: 0;
             height: 100vh;
             height: 100svh;
-            min-height: 34rem;
             overflow: hidden;
         }
 
-        .hero canvas {
+        .js .stage canvas {
+            display: block;
             position: absolute;
             inset: 0;
             width: 100%;
             height: 100%;
-            pointer-events: none;
         }
 
-        .top {
+        .js .corner {
             position: absolute;
             top: 0;
             left: 0;
             right: 0;
             z-index: 2;
-            display: flex;
-            justify-content: space-between;
-            padding: 1.1rem var(--gutter);
         }
 
-        .top nav {
-            display: flex;
-            gap: 1.4rem;
+        .js .corner .who {
+            opacity: 0;
+            transition: opacity 0.6s ease;
         }
 
-        .top a {
-            text-decoration: none;
+        .js .past-intro .corner .who {
+            opacity: 1;
         }
 
-        .top a:hover {
-            text-decoration: underline;
-        }
-
-        .hero h1 {
-            position: relative;
-            z-index: 1;
-            font-size: clamp(2.2rem, 4.9vw, 4.6rem);
-            line-height: 1.02;
-            text-align: center;
-        }
-
-        /* each line rises out of its own mask, once, on load */
-        .hero h1 .line {
-            display: block;
-            overflow: hidden;
-            padding-bottom: 0.12em;
-            margin-bottom: -0.12em;
-        }
-
-        .hero h1 .line > span {
-            display: block;
-        }
-
-        .side {
+        .js .chapter {
             position: absolute;
+            left: max(var(--gutter), 7.5vw);
             top: 50%;
-            z-index: 1;
-            color: var(--quiet);
-            transform: translateY(-50%);
+            width: min(31rem, 36vw);
+            padding: 0;
+            opacity: 0;
+            visibility: hidden;
+            will-change: transform, opacity;
         }
 
-        .side.l { left: 11.5%; }
-        .side.r { right: 11.5%; }
-
-        .tally {
+        .js .hint {
+            display: block;
             position: absolute;
-            left: var(--gutter);
-            right: var(--gutter);
-            bottom: 1.1rem;
-            z-index: 1;
-            display: flex;
-            justify-content: space-between;
-            gap: 1rem;
-            color: var(--quiet);
-            font-variant-numeric: tabular-nums;
+            left: 0;
+            right: 0;
+            bottom: 1.4rem;
+            text-align: center;
+            font-size: 0.95rem;
+            color: var(--dim);
+            transition: opacity 0.6s ease;
         }
 
-        .tally b {
-            font-weight: 500;
-            color: var(--ink);
+        .js .past-intro .hint {
+            opacity: 0;
         }
 
-        /* ---------- sections ---------- */
+        /* ---------- the short version ---------- */
 
-        main {
-            padding: 0 var(--gutter);
-        }
-
-        .about {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 2rem var(--gutter);
-            padding: clamp(4rem, 12vh, 8rem) 0 clamp(4rem, 12vh, 8rem);
+        .short {
+            padding: clamp(4rem, 12vh, 8rem) var(--gutter) 0;
             border-top: 1px solid var(--rule);
         }
 
-        .about .lead {
-            grid-column: 2 / 4;
-            max-width: 22em;
-            font-size: clamp(1.5rem, 2.35vw, 2.15rem);
-            line-height: 1.22;
-            letter-spacing: -0.015em;
+        .short > h2 {
+            font-family: var(--serif);
+            font-weight: 300;
+            font-size: clamp(2rem, 3.4vw, 3rem);
+            line-height: 1.05;
+            margin-bottom: 0.5rem;
         }
 
-        .about .lead p + p {
-            margin-top: 0.9em;
-        }
-
-        .about .lead a:hover,
-        .hi .mail:hover {
-            color: var(--agent);
+        .short > p {
+            max-width: 34rem;
+            color: var(--dim);
         }
 
         .list {
-            padding-bottom: clamp(4rem, 12vh, 8rem);
+            padding-top: clamp(2.5rem, 7vh, 4.5rem);
         }
 
-        .list h2 {
-            font-size: clamp(2rem, 3.4vw, 3rem);
-            line-height: 1.05;
-            margin-bottom: 1.6rem;
+        .list h3 {
+            color: var(--dim);
+            padding-bottom: 0.6rem;
+            border-bottom: 1px solid var(--rule);
         }
 
         .row {
@@ -232,7 +297,7 @@
             grid-template-columns: repeat(3, minmax(0, 1fr));
             column-gap: var(--gutter);
             align-items: baseline;
-            padding: 0.62rem 0;
+            padding: 0.66rem 0;
             border-bottom: 1px solid var(--rule);
             text-decoration: none;
             transition: background-color 0.25s var(--ease), color 0.25s var(--ease), padding 0.5s var(--ease);
@@ -249,55 +314,20 @@
             font-variant-numeric: tabular-nums;
         }
 
-        .row.head {
-            align-items: end;
-            color: var(--quiet);
-            padding-bottom: 0.5rem;
-        }
-
         a.row:hover,
         a.row:focus-visible {
-            background: var(--ink);
-            color: var(--paper);
+            background: var(--light);
+            color: var(--night);
             padding-left: 0.9rem;
             padding-right: 0.9rem;
             outline: none;
         }
 
-        .note {
-            max-width: 34em;
-            margin-top: 1.4rem;
-            color: var(--quiet);
-        }
-
-        .hi {
-            padding: clamp(3rem, 10vh, 7rem) 0 clamp(4rem, 12vh, 8rem);
-            border-top: 1px solid var(--rule);
-            text-align: center;
-        }
-
-        .hi h2 {
-            font-family: var(--sans);
-            font-size: 1rem;
-            font-weight: 400;
-            color: var(--quiet);
-            margin-bottom: 0.6rem;
-        }
-
-        .hi .mail {
-            font-size: clamp(1.7rem, 5.4vw, 5rem);
-            line-height: 1.05;
-            text-decoration-thickness: 0.035em;
-            text-underline-offset: 0.12em;
-            overflow-wrap: anywhere;
-        }
-
-        .hi ul {
+        .links {
             display: flex;
-            justify-content: center;
             flex-wrap: wrap;
             gap: 0.6rem 1.6rem;
-            margin-top: 2.2rem;
+            padding: clamp(2.5rem, 7vh, 4.5rem) 0;
         }
 
         footer {
@@ -305,83 +335,48 @@
             justify-content: space-between;
             flex-wrap: wrap;
             gap: 0.5rem 1.5rem;
-            padding: 1.1rem var(--gutter);
-            color: var(--quiet);
-        }
-
-        /* ---------- motion ---------- */
-
-        @media (prefers-reduced-motion: no-preference) {
-            .js .hero h1 .line > span {
-                transform: translateY(110%);
-            }
-
-            .js.ready .hero h1 .line > span {
-                transform: none;
-                transition: transform 1s var(--ease) calc(0.15s + var(--i) * 0.09s);
-            }
-
-            .js .side,
-            .js .tally,
-            .js .top {
-                opacity: 0;
-            }
-
-            .js.ready .side,
-            .js.ready .tally,
-            .js.ready .top {
-                opacity: 1;
-                transition: opacity 0.8s ease 0.9s;
-            }
+            padding: 1.2rem var(--gutter);
+            border-top: 1px solid var(--rule);
+            color: var(--dim);
+            font-size: 0.95rem;
         }
 
         @media (prefers-reduced-motion: reduce) {
-            html {
-                scroll-behavior: auto;
-            }
-
-            .row {
+            .row,
+            .js .corner .who,
+            .js .hint {
                 transition: none;
             }
         }
 
-        /* ---------- small screens ---------- */
+        @media (max-width: 760px) {
+            .js .chapter {
+                left: var(--gutter);
+                right: var(--gutter);
+                top: 73%;
+                width: auto;
+            }
 
-        @media (max-width: 800px) {
-            .side {
+            .corner nav a:first-child {
                 display: none;
-            }
-
-            .tally > :last-child {
-                display: none;
-            }
-
-            .about {
-                grid-template-columns: 1fr;
-            }
-
-            .about .lead {
-                grid-column: auto;
             }
 
             .row {
                 grid-template-columns: minmax(0, 1fr) auto;
             }
 
-            .row > :nth-child(2),
-            .row .end > :first-child {
-                display: none;
-            }
-
-            .row.jobs > :nth-child(2) {
-                display: block;
+            .row > :nth-child(2) {
                 grid-column: 1;
                 grid-row: 2;
-                color: var(--quiet);
+                color: var(--dim);
             }
 
-            a.row.jobs:hover > :nth-child(2) {
+            a.row:hover > :nth-child(2) {
                 color: inherit;
+            }
+
+            .row .end > :first-child {
+                display: none;
             }
         }
     </style>
@@ -389,115 +384,128 @@
 </head>
 
 <body>
-    <header class="hero" id="top">
-        <canvas aria-hidden="true"></canvas>
-
-        <div class="top meta">
-            <a href="#top">sripaad.com</a>
-            <nav aria-label="Sections">
-                <a href="#work">Work</a>
-                <a href="#made">Projects</a>
-                <a href="#hi">Contact</a>
-            </nav>
-        </div>
-
-        <h1 class="serif">
-            <span class="line" style="--i:0"><span>Sripaad Srinivasan</span></span>
-            <span class="line" style="--i:1"><span>builds AI agents</span></span>
-            <span class="line" style="--i:2"><span>that act like people.</span></span>
-        </h1>
-
-        <p class="side l meta">Founding AI engineer<br>OpenHuman</p>
-        <p class="side r meta">London<br>51.5° N</p>
-
-        <p class="tally meta">
-            <span><b id="entered">0</b> simulated visitors, <b id="made">0%</b> made it across</span>
-            <span>Your cursor is in their way</span>
-        </p>
-    </header>
-
     <main>
-        <section class="about">
-            <p class="meta">Hello</p>
-            <div class="lead serif">
-                <p>Hi, I’m Sripaad. I live in London, and I like building AI systems you can trust in production: evaluated, observable and a little bit boring.</p>
-                <p>By day I’m the founding AI engineer at <a href="https://openhumanlab.com">OpenHuman</a>. We simulate thousands of human-like agents to predict how real users move through a product, before anyone runs an A/B test. The dots up top are a toy version.</p>
-                <p>Off the clock it’s badminton, an acoustic guitar, and Formula 1 on Sundays.</p>
+        <section class="story" id="story" aria-label="My story so far">
+            <div class="stage">
+                <canvas aria-hidden="true"></canvas>
+
+                <div class="corner">
+                    <a class="who" href="#story">Sripaad Srinivasan</a>
+                    <nav aria-label="Sections">
+                        <a href="#short">Skip to the short version</a>
+                        <a href="#short-links">Say hi</a>
+                    </nav>
+                </div>
+
+                <div class="chapter">
+                    <h1 class="name">Sripaad Srinivasan</h1>
+                    <span class="name-rule" aria-hidden="true"></span>
+                    <p class="line">This dot is me.</p>
+                </div>
+
+                <div class="chapter">
+                    <p class="when"><b>2021</b><span class="dim">Zoho</span></p>
+                    <p class="line">First job. I taught machines to read.</p>
+                    <p class="tags">Production NLP, 250k+ requests a day</p>
+                </div>
+
+                <div class="chapter">
+                    <p class="when"><b>2023</b><span class="dim">Royal Holloway</span></p>
+                    <p class="line">Went back to school for a master’s in AI. Learned to pick the names out of the noise.</p>
+                    <p class="tags">MSc with distinction, zero-shot NER</p>
+                </div>
+
+                <div class="chapter">
+                    <p class="when"><b>2024</b><span class="dim">AI4Privacy</span></p>
+                    <p class="line">Then I taught them to look away. Models that find personal data and mask it.</p>
+                    <p class="tags">Open models on Hugging Face, 14M+ downloads</p>
+                </div>
+
+                <div class="chapter">
+                    <p class="when"><b>2025</b><span class="dim">Saturn, YC 24</span></p>
+                    <p class="line">Founding engineer. Agents that read the paperwork: a 40-hour review, done in 15 minutes.</p>
+                    <p class="tags">Document intelligence for regulated fintech</p>
+                </div>
+
+                <div class="chapter">
+                    <p class="when"><b>Now</b><span class="dim">OpenHuman, London</span></p>
+                    <p class="line">Now I build crowds. Thousands of simulated people who try a product before the real ones do.</p>
+                    <p class="tags">One of them is still me.</p>
+                </div>
+
+                <div class="chapter">
+                    <p class="line">That’s the story so far. Say hi.</p>
+                    <span class="name-rule" aria-hidden="true"></span>
+                    <a class="mail" href="mailto:sripaad751@gmail.com">sripaad751@gmail.com</a>
+                </div>
+
+                <p class="hint" aria-hidden="true">Scroll</p>
             </div>
         </section>
 
-        <section class="list" id="work">
-            <h2 class="serif">Where I’ve worked</h2>
-            <div class="row head meta" aria-hidden="true">
-                <span>Role</span>
-                <span>Company</span>
-                <span class="end"><span>Doing</span><span>Years</span></span>
-            </div>
-            <ol>
-                <li><a class="row jobs" href="https://openhumanlab.com">
-                        <span>Founding AI Engineer</span>
-                        <span>OpenHuman</span>
-                        <span class="end"><span>Agent simulations of real users</span><span>2026 to now</span></span>
-                    </a></li>
-                <li><a class="row jobs" href="https://www.ycombinator.com/companies/saturn">
-                        <span>Founding AI Engineer</span>
-                        <span>Saturn (YC 24)</span>
-                        <span class="end"><span>Document agents for regulated fintech</span><span>2025 to 2026</span></span>
-                    </a></li>
-                <li><a class="row jobs" href="https://ai4privacy.com/">
-                        <span>NLP Research Engineer</span>
-                        <span>AI4Privacy</span>
-                        <span class="end"><span>Privacy-preserving NER models</span><span>2024</span></span>
-                    </a></li>
-                <li><div class="row jobs">
-                        <span>MSc Artificial Intelligence, Distinction</span>
-                        <span>Royal Holloway</span>
-                        <span class="end"><span>Zero-shot NER dissertation</span><span>2023 to 2024</span></span>
-                    </div></li>
-                <li><a class="row jobs" href="https://www.zoho.com/">
-                        <span>Deep Learning Engineer</span>
-                        <span>Zoho</span>
-                        <span class="end"><span>NLP at 250k+ requests a day</span><span>2021 to 2023</span></span>
-                    </a></li>
-            </ol>
-            <p class="note">At Saturn the agents took a 40-hour document review down to 15 minutes. Mostly I work in Python and TypeScript, with LangGraph, the Claude Agent SDK, PyTorch, Postgres and a lot of evals.</p>
-        </section>
+        <section class="short" id="short">
+            <h2>The short version</h2>
+            <p>Founding AI engineer at OpenHuman in London. I build agent systems that are evaluated, observable and reliable in production. Off the clock it’s badminton, an acoustic guitar, and Formula 1 on Sundays.</p>
 
-        <section class="list" id="made">
-            <h2 class="serif">Some things I made</h2>
-            <div class="row head meta" aria-hidden="true">
-                <span>Project</span>
-                <span>What it does</span>
-                <span class="end"><span></span><span>Lives on</span></span>
+            <div class="list">
+                <h3>Where I’ve worked</h3>
+                <ol>
+                    <li><a class="row" href="https://openhumanlab.com">
+                            <span>Founding AI Engineer</span>
+                            <span>OpenHuman</span>
+                            <span class="end"><span>Agent simulations of real users</span><span>2026 to now</span></span>
+                        </a></li>
+                    <li><a class="row" href="https://www.ycombinator.com/companies/saturn">
+                            <span>Founding AI Engineer</span>
+                            <span>Saturn (YC 24)</span>
+                            <span class="end"><span>Document agents for regulated fintech</span><span>2025 to 2026</span></span>
+                        </a></li>
+                    <li><a class="row" href="https://ai4privacy.com/">
+                            <span>NLP Research Engineer</span>
+                            <span>AI4Privacy</span>
+                            <span class="end"><span>Privacy-preserving NER models</span><span>2024</span></span>
+                        </a></li>
+                    <li><div class="row">
+                            <span>MSc Artificial Intelligence, Distinction</span>
+                            <span>Royal Holloway</span>
+                            <span class="end"><span>Zero-shot NER dissertation</span><span>2023 to 2024</span></span>
+                        </div></li>
+                    <li><a class="row" href="https://www.zoho.com/">
+                            <span>Deep Learning Engineer</span>
+                            <span>Zoho</span>
+                            <span class="end"><span>NLP at 250k+ requests a day</span><span>2021 to 2023</span></span>
+                        </a></li>
+                </ol>
             </div>
-            <ul>
-                <li><a class="row jobs" href="https://huggingface.co/Isotonic">
-                        <span>Isotonic</span>
-                        <span>PII detection models, 14M+ downloads</span>
-                        <span class="end"><span></span><span>Hugging Face</span></span>
-                    </a></li>
-                <li><a class="row jobs" href="https://github.com/Sripaad/ai4privacy">
-                        <span>ai4privacy</span>
-                        <span>Masks personal data in text</span>
-                        <span class="end"><span></span><span>GitHub</span></span>
-                    </a></li>
-                <li><a class="row jobs" href="https://github.com/Sripaad/GDPR-RAG">
-                        <span>GDPR-RAG</span>
-                        <span>Retrieval and evals over the GDPR articles</span>
-                        <span class="end"><span></span><span>GitHub</span></span>
-                    </a></li>
-                <li><a class="row jobs" href="https://github.com/Sripaad/MinHash-LSH-Deduplicate">
-                        <span>MinHash LSH</span>
-                        <span>Near-duplicate removal for datasets</span>
-                        <span class="end"><span></span><span>GitHub</span></span>
-                    </a></li>
-            </ul>
-        </section>
 
-        <section class="hi" id="hi">
-            <h2>Say hi</h2>
-            <a class="mail serif" href="mailto:sripaad751@gmail.com">sripaad751@gmail.com</a>
-            <ul>
+            <div class="list">
+                <h3>Some things I made</h3>
+                <ul>
+                    <li><a class="row" href="https://huggingface.co/Isotonic">
+                            <span>Isotonic</span>
+                            <span>PII detection models, 14M+ downloads</span>
+                            <span class="end"><span></span><span>Hugging Face</span></span>
+                        </a></li>
+                    <li><a class="row" href="https://github.com/Sripaad/ai4privacy">
+                            <span>ai4privacy</span>
+                            <span>Masks personal data in text</span>
+                            <span class="end"><span></span><span>GitHub</span></span>
+                        </a></li>
+                    <li><a class="row" href="https://github.com/Sripaad/GDPR-RAG">
+                            <span>GDPR-RAG</span>
+                            <span>Retrieval and evals over the GDPR articles</span>
+                            <span class="end"><span></span><span>GitHub</span></span>
+                        </a></li>
+                    <li><a class="row" href="https://github.com/Sripaad/MinHash-LSH-Deduplicate">
+                            <span>MinHash LSH</span>
+                            <span>Near-duplicate removal for datasets</span>
+                            <span class="end"><span></span><span>GitHub</span></span>
+                        </a></li>
+                </ul>
+            </div>
+
+            <ul class="links" id="short-links">
+                <li><a href="mailto:sripaad751@gmail.com">sripaad751@gmail.com</a></li>
                 <li><a href="https://github.com/Sripaad">GitHub</a></li>
                 <li><a href="https://www.linkedin.com/in/sripaad-srinivasan">LinkedIn</a></li>
                 <li><a href="https://x.com/sripaad_">X</a></li>
@@ -508,165 +516,215 @@
         </section>
     </main>
 
-    <footer class="meta">
+    <footer>
         <span>© 2026 Sripaad Srinivasan</span>
         <a href="archive/2026-terminal/">The old terminal site</a>
     </footer>
 
     <script>
-        // Hero: a toy crowd simulation. Agents cross the page left to right,
-        // steer around the headline and the cursor, and some give up on the way.
+        // The story is one pinned canvas of dots. Scrolling moves them from one
+        // formation to the next: a single dot, lines of text, the names in that
+        // text, the names masked, a stack of documents, a crowd, and dust.
         (function () {
-            var root = document.documentElement;
-            var hero = document.querySelector('.hero');
-            var canvas = hero.querySelector('canvas');
-            var title = hero.querySelector('h1');
-            var elEntered = document.getElementById('entered');
-            var elMade = document.getElementById('made');
+            var story = document.getElementById('story');
+            var stage = story.querySelector('.stage');
+            var canvas = stage.querySelector('canvas');
+            var chapters = Array.prototype.slice.call(stage.querySelectorAll('.chapter'));
             var ctx = canvas.getContext('2d');
             var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            var color = getComputedStyle(root).getPropertyValue('--agent').trim();
+            var LIGHT = '#ECE8E0', EMBER = '#F08A3C';
+            var STEPS = chapters.length;      // one formation per chapter
 
-            var W = 0, H = 0, block = null;
-            var agents = [];
-            var entered = 0, made = 0, carry = 0, frame = 0;
-            var pointer = { x: -999, y: -999 };
-            var visible = true, raf = 0;
+            var W = 0, H = 0, N = 0, forms = [], P = [];
+            var target = 0, pos = 0, running = false, visible = true, clock = 0;
 
-            function measure() {
-                var dpr = Math.min(window.devicePixelRatio || 1, 2);
-                W = hero.clientWidth;
-                H = hero.clientHeight;
-                canvas.width = W * dpr;
-                canvas.height = H * dpr;
-                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                var h = hero.getBoundingClientRect(), t = title.getBoundingClientRect();
-                block = {
-                    x: t.left - h.left + t.width / 2,
-                    y: t.top - h.top + t.height / 2,
-                    rx: t.width / 2 + Math.min(48, W * 0.04),
-                    ry: t.height / 2 + 26
+            // small seeded generator so the layout is the same on every visit
+            function rng(seed) {
+                return function () {
+                    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+                    var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+                    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+                    return ((t ^ t >>> 14) >>> 0) / 4294967296;
                 };
             }
 
-            function spawn() {
-                entered++;
-                var y = H * (0.06 + Math.random() * 0.88);
-                agents.push({
-                    x: -4, y: y, home: y, vy: 0,
-                    speed: 0.8 + Math.random() * 1.1,
-                    phase: Math.random() * 6.28,
-                    fade: 0
-                });
+            function blank() {
+                return { x: new Float32Array(N), y: new Float32Array(N), c: new Float32Array(N), a: new Float32Array(N), s: new Float32Array(N) };
             }
 
-            function step() {
-                frame++;
-                carry += Math.max(0.35, W / 900);
-                while (carry >= 1) { carry--; spawn(); }
+            function build() {
+                var narrow = W < 760;
+                N = narrow ? 1500 : 2600;
+                var cx = narrow ? W * 0.5 : W * 0.68;
+                var cy = narrow ? H * 0.36 : H * 0.5;
+                var bw = narrow ? W * 0.8 : Math.min(W * 0.4, 580);
+                var bh = narrow ? H * 0.36 : Math.min(H * 0.56, 440);
+                var x0 = cx - bw / 2, y0 = cy - bh / 2;
+                var r = rng(7), i, k;
 
-                // tuned so roughly 6 in 10 reach the far side when left alone
-                var quit = 0.26 / (W / 1.35);
+                // 0: everyone hidden behind one dot
+                var one = blank();
+                for (i = 0; i < N; i++) { one.x[i] = cx + (r() - 0.5) * 3; one.y[i] = cy + (r() - 0.5) * 3; one.s[i] = 1.6; }
 
-                for (var i = agents.length - 1; i >= 0; i--) {
-                    var a = agents[i];
+                // 1-3: a page of text, word by word
+                var words = [], lines = 10, gap = bh / (lines - 1), total = 0;
+                for (k = 0; k < lines; k++) {
+                    var x = 0, limit = k === lines - 1 ? 0.55 : 1;
+                    while (x < limit - 0.06) {
+                        var len = Math.min(0.05 + r() * 0.15, limit - x);
+                        var named = r() < 0.17 && len > 0.07;
+                        words.push({ x: x0 + x * bw, w: len * bw, y: y0 + k * gap, named: named });
+                        total += len * (named ? 3.2 : 1);
+                        x += len + 0.028;
+                    }
+                }
+                var text = blank(), names = blank(), masked = blank();
+                var wi = 0, used = 0, quota = 0;
+                for (i = 0; i < N; i++) {
+                    var w = words[wi];
+                    if (!quota) quota = Math.max(1, Math.round((w.w / bw) * (w.named ? 3.2 : 1) / total * N));
+                    var px = w.x + r() * w.w, jitter = (r() - 0.5) * 2.4;
+                    text.x[i] = names.x[i] = masked.x[i] = px;
+                    text.y[i] = names.y[i] = w.y + jitter;
+                    masked.y[i] = w.named ? w.y + (r() - 0.5) * Math.min(15, gap * 0.5) : w.y + jitter;
+                    text.a[i] = 0.75; text.s[i] = 1.5;
+                    names.a[i] = w.named ? 1 : 0.32; names.c[i] = w.named ? 1 : 0; names.s[i] = 1.5;
+                    masked.a[i] = w.named ? 0.95 : 0.3; masked.s[i] = w.named ? 1.9 : 1.5;
+                    if (++used >= quota && wi < words.length - 1) { wi++; used = 0; quota = 0; }
+                }
 
-                    // steer round the headline
-                    var nx = (a.x - block.x) / block.rx, ny = (a.y - block.y) / block.ry;
-                    var d = Math.sqrt(nx * nx + ny * ny);
-                    var slow = 1;
-                    if (d < 1.7) {
-                        var side = ny === 0 ? (a.home < block.y ? -1 : 1) : (ny < 0 ? -1 : 1);
-                        var push = (1.7 - d) / 1.7;
-                        a.vy += side * push * (d < 1 ? 0.9 : 0.22);
-                        if (nx < 0) slow = 1 - push * 0.45;
+                // 4: three documents, each with one line picked out
+                var docs = blank(), pw = bw * 0.27, ph = Math.min(bh, pw * 1.42), pgap = (bw - pw * 3) / 2;
+                for (i = 0; i < N; i++) {
+                    var page = i % 3, left = x0 + page * (pw + pgap), top = cy - ph / 2;
+                    docs.a[i] = 0.7; docs.s[i] = 1.5;
+                    if (r() < 0.3) {
+                        var d = r() * 2 * (pw + ph);
+                        if (d < pw) { docs.x[i] = left + d; docs.y[i] = top; }
+                        else if (d < pw + ph) { docs.x[i] = left + pw; docs.y[i] = top + d - pw; }
+                        else if (d < 2 * pw + ph) { docs.x[i] = left + d - pw - ph; docs.y[i] = top + ph; }
+                        else { docs.x[i] = left; docs.y[i] = top + d - 2 * pw - ph; }
+                        docs.a[i] = 0.45;
                     } else {
-                        a.vy += (a.home - a.y) * 0.0006;
+                        var row = Math.floor(r() * 9), found = row === (page * 2 + 2);
+                        var width = (row === 8 ? 0.45 : 0.78) * pw;
+                        docs.x[i] = left + pw * 0.11 + r() * width;
+                        docs.y[i] = top + ph * (0.13 + row * 0.092) + (r() - 0.5) * (found ? 7 : 2);
+                        docs.c[i] = found ? 1 : 0; docs.a[i] = found ? 1 : 0.6;
                     }
+                }
 
-                    // and round the cursor, which also puts people off
-                    var px = a.x - pointer.x, py = a.y - pointer.y;
-                    var pd = Math.sqrt(px * px + py * py);
-                    var chance = quit;
-                    if (pd < 110) {
-                        var f = (110 - pd) / 110;
-                        a.vy += (py < 0 ? -1 : 1) * f * 0.5;
-                        slow *= 1 - f * 0.5;
-                        chance = quit * 20;
+                // 5: a crowd of little figures, eight dots each
+                var crowd = blank(), body = [[0, -6.3, 2.3], [0, -4.5, 1.6], [-1.15, -4.1, 1.4], [1.15, -4.1, 1.4], [0, -3.2, 1.6], [0, -2.1, 1.6], [-0.7, -0.7, 1.4], [0.7, -0.7, 1.4]];
+                var people = Math.floor(N / 8), cw = bw * 1.3, ch = bh * 1.05;
+                for (k = 0; k < people; k++) {
+                    var depth = k === 0 ? 0.86 : Math.pow(r(), 0.75);
+                    var fx = k === 0 ? cx - bw * 0.08 : cx + (r() - 0.5) * cw * (0.72 + depth * 0.28);
+                    var fy = cy - ch / 2 + depth * ch + 10;
+                    var u = (narrow ? 1.7 : 2.3) + depth * (narrow ? 1.7 : 2.9);
+                    if (k === 0) u *= 1.45;
+                    for (i = 0; i < 8; i++) {
+                        var n = k * 8 + i;
+                        crowd.x[n] = fx + body[i][0] * u; crowd.y[n] = fy + body[i][1] * u;
+                        crowd.s[n] = body[i][2] * (0.62 + depth * 0.5);
+                        crowd.a[n] = 0.42 + depth * 0.58;
+                        if (k === 0) { crowd.c[n] = 1; crowd.a[n] = 1; crowd.s[n] = body[i][2] * 1.5; }
                     }
+                }
 
-                    a.vy = a.vy * 0.9 + Math.sin(frame * 0.02 + a.phase) * 0.012;
+                // 6: dust
+                var dust = blank();
+                for (i = 0; i < N; i++) { dust.x[i] = r() * W; dust.y[i] = r() * H; dust.a[i] = 0.06 + r() * 0.22; dust.s[i] = 1 + r() * 0.8; }
+                dust.x[0] = narrow ? W * 0.5 : W * 0.68; dust.y[0] = narrow ? H * 0.36 : H * 0.5;
 
-                    if (a.fade) {
-                        a.fade++;
-                        a.x += a.speed * 0.25;
-                        if (a.fade > 45) { agents.splice(i, 1); continue; }
-                    } else {
-                        a.x += a.speed * slow;
-                        a.y += a.vy;
-                        if (Math.random() < chance) a.fade = 1;
-                        if (a.x > W + 4) { made++; agents.splice(i, 1); }
-                    }
+                forms = [one, text, names, masked, docs, crowd, dust];
+
+                // dot 0 is the one from the opening line: it stays lit all the way through
+                forms.forEach(function (f, idx) { f.c[0] = 1; f.a[0] = 1; f.s[0] = idx === 5 ? f.s[0] : 3.2; });
+
+                var keep = P.length === N;
+                if (!keep) P = [];
+                for (i = 0; i < N; i++) {
+                    if (!keep) P[i] = { x: one.x[i], y: one.y[i], lag: r(), ph: r() * 6.28 };
                 }
             }
 
-            function draw() {
+            function measure() {
+                var dpr = Math.min(window.devicePixelRatio || 1, 2);
+                W = stage.clientWidth; H = stage.clientHeight;
+                canvas.width = W * dpr; canvas.height = H * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                build();
+                read();
+                if (reduce) { pos = target; settle(); }
+            }
+
+            function read() {
+                var span = story.offsetHeight - H;
+                var p = span > 0 ? Math.min(1, Math.max(0, -story.getBoundingClientRect().top / span)) : 0;
+                target = p * (STEPS - 1);
+            }
+
+            function ease(v) { v = v < 0 ? 0 : v > 1 ? 1 : v; return v * v * (3 - 2 * v); }
+
+            function words() {
+                stage.classList.toggle('past-intro', pos > 0.45);
+                for (var k = 0; k < chapters.length; k++) {
+                    var d = pos - k, o = 1 - Math.min(1, Math.abs(d) / 0.36), el = chapters[k];
+                    if (k === chapters.length - 1 && d > 0) { o = 1; d = 0; }
+                    el.style.opacity = o;
+                    el.style.visibility = o > 0.01 ? 'visible' : 'hidden';
+                    el.style.transform = 'translateY(calc(-50% + ' + (-d * 70).toFixed(1) + 'px))';
+                }
+            }
+
+            function frame(snap) {
+                var i0 = Math.min(STEPS - 2, Math.floor(pos)), f = pos - i0;
+                var A = forms[i0], B = forms[i0 + 1];
+                // each formation holds for a while, then hands over
+                var e = ease((f - 0.3) / 0.45);
                 ctx.clearRect(0, 0, W, H);
-                ctx.fillStyle = color;
-                for (var i = 0; i < agents.length; i++) {
-                    var a = agents[i];
-                    ctx.globalAlpha = a.fade ? 1 - a.fade / 45 : 1;
-                    ctx.fillRect(a.x, a.y, 2.2, 2.2);
+                for (var i = 0; i < N; i++) {
+                    var p = P[i];
+                    var m = ease(e * 1.5 - p.lag * 0.5);
+                    var tx = A.x[i] + (B.x[i] - A.x[i]) * m, ty = A.y[i] + (B.y[i] - A.y[i]) * m;
+                    if (snap) { p.x = tx; p.y = ty; } else { p.x += (tx - p.x) * 0.085; p.y += (ty - p.y) * 0.085; }
+                    var a = A.a[i] + (B.a[i] - A.a[i]) * m;
+                    if (a < 0.02) continue;
+                    var c = A.c[i] + (B.c[i] - A.c[i]) * m, s = A.s[i] + (B.s[i] - A.s[i]) * m;
+                    var wob = snap ? 0 : Math.sin(clock * 0.0012 + p.ph) * 0.7;
+                    ctx.globalAlpha = a;
+                    ctx.fillStyle = c > 0.5 ? EMBER : LIGHT;
+                    if (s > 2.6) { ctx.beginPath(); ctx.arc(p.x, p.y + wob, s, 0, 6.2832); ctx.fill(); }
+                    else ctx.fillRect(p.x - s / 2, p.y + wob - s / 2, s, s);
                 }
                 ctx.globalAlpha = 1;
             }
 
-            function report() {
-                var done = entered - agents.length;
-                elEntered.textContent = entered.toLocaleString('en-GB');
-                elMade.textContent = (made ? Math.round(made / done * 100) : 0) + '%';
-            }
+            function settle() { words(); frame(true); }
 
-            function loop() {
-                step();
-                draw();
-                if (frame % 12 === 0) report();
-                raf = visible && !document.hidden ? requestAnimationFrame(loop) : 0;
+            function loop(now) {
+                clock = now;
+                pos += (target - pos) * 0.1;
+                words();
+                frame(false);
+                if (visible && !document.hidden) requestAnimationFrame(loop); else running = false;
             }
 
             function wake() {
-                if (!raf && !reduce && visible && !document.hidden) raf = requestAnimationFrame(loop);
+                if (!reduce && !running && visible && !document.hidden) { running = true; requestAnimationFrame(loop); }
             }
 
-            measure();
+            window.addEventListener('scroll', function () {
+                read();
+                if (reduce) { pos = target; settle(); }
+            }, { passive: true });
             window.addEventListener('resize', measure);
-            if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-
-            hero.addEventListener('pointermove', function (e) {
-                var r = hero.getBoundingClientRect();
-                pointer.x = e.clientX - r.left;
-                pointer.y = e.clientY - r.top;
-            });
-            hero.addEventListener('pointerleave', function () { pointer.x = pointer.y = -999; });
-
-            new IntersectionObserver(function (entries) {
-                visible = entries[0].isIntersecting;
-                wake();
-            }).observe(hero);
+            new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; wake(); }).observe(story);
             document.addEventListener('visibilitychange', wake);
 
-            requestAnimationFrame(function () {
-                requestAnimationFrame(function () { root.classList.add('ready'); });
-            });
-
-            if (reduce) {
-                // no animation: run the crowd forward and show one still frame
-                for (var n = 0; n < 1400; n++) step();
-                draw();
-                report();
-            } else {
-                wake();
-            }
+            measure();
+            if (reduce) settle(); else wake();
         })();
     </script>
 </body>
