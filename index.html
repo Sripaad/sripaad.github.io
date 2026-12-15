@@ -13,7 +13,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sripaad.com/">
     <meta property="og:title" content="Sripaad Srinivasan">
-    <meta property="og:description" content="Founding AI engineer at OpenHuman in London. I build AI that simulates how customers decide.">
+    <meta property="og:description" content="Founding AI engineer at OpenHuman in London. I build simulated customers for pricing and growth decisions.">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:site" content="@sripaad_">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%230C0D10'/><circle cx='8' cy='8' r='2.6' fill='%23F08A3C'/></svg>">
@@ -126,14 +126,38 @@
             max-width: 36rem;
         }
 
+        .eyebrow {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.2rem 0.9rem;
+            width: fit-content;
+            margin: 0 auto 1.5rem;
+            font-size: 1.05rem;
+            font-weight: 500;
+        }
+
+        .eyebrow .dim {
+            font-weight: 400;
+        }
+
         .lead h1 {
-            font-size: clamp(2.2rem, 5.1vw, 4.7rem);
-            line-height: 1.03;
-            letter-spacing: -0.022em;
+            font-size: clamp(2.7rem, 7.4vw, 7rem);
+            line-height: 0.98;
+            letter-spacing: -0.028em;
         }
 
         .lead h1 span {
             display: block;
+        }
+
+        .sub {
+            max-width: 34rem;
+            margin: 1.7rem auto 0;
+            color: var(--dim);
+            font-size: clamp(1rem, 1.25vw, 1.15rem);
+            line-height: 1.45;
+            text-wrap: balance;
         }
 
         .when {
@@ -167,7 +191,7 @@
         /* pinned, scroll-driven version: only when the script is running */
         .js .story {
             position: relative;
-            height: 600vh;
+            height: 540vh;
         }
 
         .js .stage {
@@ -235,11 +259,6 @@
             font-variant-numeric: tabular-nums;
         }
 
-        .js .tally.right {
-            left: auto;
-            right: var(--gutter);
-        }
-
         .tally b {
             font-weight: 500;
             color: var(--light);
@@ -253,7 +272,8 @@
         /* ---------- after the story: plain sections ---------- */
 
         main > section:not(.story) {
-            padding: 0 var(--gutter);
+            padding-left: var(--gutter);
+            padding-right: var(--gutter);
         }
 
         .hello {
@@ -311,6 +331,10 @@
             display: flex;
             justify-content: space-between;
             gap: 1rem;
+        }
+
+        .row .end > :only-child {
+            margin-left: auto;
         }
 
         .row .end > :last-child {
@@ -389,7 +413,6 @@
                 width: 92vw;
             }
 
-            .js .tally.right,
             .corner nav a:first-child {
                 display: none;
             }
@@ -422,7 +445,7 @@
                 color: inherit;
             }
 
-            .row .end > :first-child {
+            .row .end > :first-child:not(:only-child) {
                 display: none;
             }
         }
@@ -441,83 +464,77 @@
                     <nav aria-label="Sections">
                         <a href="#hello">Skip the story</a>
                         <a href="#work">Work</a>
-                        <a href="#hi">Say hi</a>
+                        <a href="#hi">Contact</a>
                     </nav>
                 </div>
 
                 <div class="chapter lead">
-                    <h1 class="serif"><span>Sripaad Srinivasan</span> <span>builds AI that simulates</span> <span>how customers decide.</span></h1>
+                    <p class="eyebrow">Sripaad Srinivasan<span class="dim">AI Engineer, London</span></p>
+                    <h1 class="serif"><span>Customer decisions,</span> <span>simulated.</span></h1>
+                    <p class="sub">Founding AI Engineer at OpenHuman. Previously Saturn (Y Combinator). Maintainer of open-source privacy models with 15M+ downloads.</p>
                 </div>
 
                 <div class="chapter">
-                    <p class="line serif">It started with one. This dot is me.</p>
-                </div>
-
-                <div class="chapter">
-                    <p class="when"><b>2016</b><span class="dim">Chennai</span></p>
-                    <p class="line serif">Computer engineering by day. On the side, I ran a 24-hour national hackathon.</p>
-                    <p class="tags">Rajalakshmi Institute of Technology. Organising head, SaaCHack 2019.</p>
+                    <p class="line serif">The orange dot is me. Here’s my journey so far.</p>
                 </div>
 
                 <div class="chapter">
                     <p class="when"><b>2021</b><span class="dim">Zoho</span></p>
-                    <p class="line serif">First job. Language models that real customers leaned on, 250,000 times a day.</p>
-                    <p class="tags">What it taught me: accuracy is not enough. A model has to hold up outside the lab.</p>
+                    <p class="line serif">Built production language models serving more than 250,000 requests a day across Zoho products.</p>
+                    <p class="tags">Member of Technical Staff, 2021 to 2023.</p>
                 </div>
 
                 <div class="chapter">
                     <p class="when"><b>2023</b><span class="dim">Royal Holloway, London</span></p>
-                    <p class="line serif">Moved to the UK to learn research. My dissertation model was small, and it beat ChatGPT at finding things it was never trained to find.</p>
-                    <p class="tags">MSc AI on a scholarship, Distinction, top 5%. FocusNet: 62.6 F1 against 47.5 on zero-shot entity recognition.</p>
+                    <p class="line serif">Moved to the UK for an MSc in Artificial Intelligence. My dissertation model, FocusNet, outperformed ChatGPT at zero-shot entity recognition.</p>
+                    <p class="tags">Distinction, top 5% of cohort, on a scholarship. 62.6 F1 against 47.5.</p>
                 </div>
 
                 <div class="chapter">
                     <p class="when"><b>January 2024</b><span class="dim">Open source</span></p>
-                    <p class="line serif">In my own time I released models that find personal data and mask it. They have been downloaded more than 15 million times.</p>
-                    <p class="tags">Four open models, up to 54 kinds of personal data, four languages. Unpaid, and I am the only maintainer.</p>
+                    <p class="line serif">Released open-source models that detect and mask personal data. They have been downloaded more than 15 million times.</p>
+                    <p class="tags">Four models covering up to 54 categories of personal data in four languages. Sole maintainer.</p>
                 </div>
 
                 <div class="chapter">
                     <p class="when"><b>2024</b><span class="dim">SilkWork</span></p>
-                    <p class="line serif">Co-founded an AI hiring startup. Accelerate Cambridge took it in, one of 14 ventures in its cohort.</p>
-                    <p class="tags">Co-founder and CTO. The lesson: a working prototype is not yet a product.</p>
+                    <p class="line serif">Co-founded SilkWork, an AI platform for remote hiring, and led its product and engineering as CTO.</p>
+                    <p class="tags">Selected for Accelerate Cambridge at Cambridge Judge Business School.</p>
                 </div>
 
                 <div class="chapter">
-                    <p class="when"><b>2025</b><span class="dim">Saturn, Y Combinator</span></p>
-                    <p class="line serif">Founding AI engineer. I turned a prototype into the product that writes suitability letters for UK financial advisers, each in its own firm’s style.</p>
-                    <p class="tags">More than 9,000 letters for 323 advisers at 116 firms.</p>
+                    <p class="when"><b>2025</b><span class="dim">Saturn, Y Combinator (2024)</span></p>
+                    <p class="line serif">Founding AI Engineer. Built suitability letter generation as a product for UK financial advice firms.</p>
+                    <p class="tags">More than 9,000 letters generated for 323 advisers at 116 firms.</p>
                 </div>
 
                 <div class="chapter">
                     <p class="when"><b>Now</b><span class="dim">OpenHuman, London</span></p>
-                    <p class="line serif">Now I build crowds: simulated customers who show how a price or a paywall will land before it ships.</p>
-                    <p class="tags">First working console in 16 days. One of the crowd is still me.</p>
+                    <p class="line serif">As Founding AI Engineer, I build simulated customers that let growth teams test pricing, paywalls and offers before committing live traffic.</p>
+                    <p class="tags">Built the self-serve product end to end, from experiment setup to simulation results.</p>
                 </div>
 
                 <div class="chapter">
                     <p class="when"><b>Next</b><span class="dim">From London</span></p>
-                    <p class="line serif">Models that learn how people really decide, not what they say they will do.</p>
-                    <p class="tags">That is the story so far. The plain version is below.</p>
+                    <p class="line serif">Models of how people make commercial decisions, grounded in what they do rather than what they say.</p>
                 </div>
 
                 <p class="tally" aria-hidden="true"><b id="entered">0</b> simulated visitors, <b id="made">0%</b> made it across</p>
                 <p class="hint" aria-hidden="true">Scroll for the story</p>
-                <p class="tally right" aria-hidden="true">Your cursor is in their way</p>
             </div>
         </section>
 
         <section class="hello" id="hello">
-            <h2>Hello</h2>
+            <h2>About</h2>
             <div class="words serif">
-                <p>Hi, I’m Sripaad. I moved to London in 2023 to turn AI research into products people use. I like systems you can trust in production: evaluated, observable and a little bit boring.</p>
-                <p>By day I’m the founding AI engineer at <a href="https://openhumanlab.com">OpenHuman</a>, where growth teams test pricing, paywalls and offers on simulated customers before spending real traffic. The dots up top are a toy version.</p>
-                <p>Outside work I maintain open models that find and mask personal data, judge the odd hackathon, play badminton and an acoustic guitar, and watch Formula 1 on Sundays.</p>
+                <p>I’m Sripaad, an AI engineer based in London. I moved to the UK in 2023 and work on taking AI research into production: systems that are evaluated, observable and dependable.</p>
+                <p>I am the Founding AI Engineer at <a href="https://openhumanlab.com">OpenHuman</a>, where growth teams test pricing, paywalls and offers on simulated customers before committing live traffic.</p>
+                <p>Alongside my work, I explore how to make AI models smaller, faster and more accessible through independent research and open-source contributions. Outside of work, you’ll find me on a badminton court, playing acoustic guitar or following Formula 1.</p>
             </div>
         </section>
 
         <section class="list" id="work">
-            <h2 class="serif">Where I’ve worked</h2>
+            <h2 class="serif">Experience</h2>
             <ol>
                 <li><a class="row" href="https://openhumanlab.com">
                         <span>Founding AI Engineer</span>
@@ -553,32 +570,32 @@
         </section>
 
         <section class="list" id="made">
-            <h2 class="serif">Some things I made</h2>
+            <h2 class="serif">Selected work</h2>
             <ul>
                 <li><a class="row" href="https://huggingface.co/Isotonic">
                         <span>PII detection models</span>
                         <span>Four models, up to 54 PII classes, 15M+ downloads</span>
-                        <span class="end"><span></span><span>Hugging Face</span></span>
+                        <span class="end"><span>Hugging Face</span></span>
                     </a></li>
                 <li><div class="row">
                         <span>FocusNet</span>
                         <span>Compact zero-shot entity recognition</span>
-                        <span class="end"><span></span><span>MSc dissertation</span></span>
+                        <span class="end"><span>MSc dissertation</span></span>
                     </div></li>
                 <li><a class="row" href="https://github.com/Sripaad/ai4privacy">
                         <span>ai4privacy</span>
                         <span>Training code for the PII models</span>
-                        <span class="end"><span></span><span>GitHub</span></span>
+                        <span class="end"><span>GitHub</span></span>
                     </a></li>
                 <li><a class="row" href="https://github.com/Sripaad/GDPR-RAG">
                         <span>GDPR-RAG</span>
                         <span>Retrieval and evals over the GDPR articles</span>
-                        <span class="end"><span></span><span>GitHub</span></span>
+                        <span class="end"><span>GitHub</span></span>
                     </a></li>
                 <li><a class="row" href="https://github.com/Sripaad/MinHash-LSH-Deduplicate">
                         <span>MinHash LSH</span>
                         <span>Near-duplicate removal for datasets</span>
-                        <span class="end"><span></span><span>GitHub</span></span>
+                        <span class="end"><span>GitHub</span></span>
                     </a></li>
             </ul>
         </section>
@@ -596,16 +613,11 @@
                         <span>Heat Geek Hackathon</span>
                         <span class="end"><span>Winning team: AI for siting heat pumps</span><span>2024</span></span>
                     </div></li>
-                <li><div class="row">
-                        <span>Organising head</span>
-                        <span>SaaCHack</span>
-                        <span class="end"><span>24-hour national hackathon</span><span>2019</span></span>
-                    </div></li>
             </ul>
         </section>
 
         <section class="hi" id="hi">
-            <h2>Say hi</h2>
+            <h2>Contact</h2>
             <a class="mail serif" href="mailto:sripaad751@gmail.com">sripaad751@gmail.com</a>
             <ul>
                 <li><a href="https://github.com/Sripaad">GitHub</a></li>
@@ -637,7 +649,7 @@
             var ctx = canvas.getContext('2d');
             var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             var LIGHT = '#ECE8E0', EMBER = '#F08A3C';
-            var STEPS = chapters.length, RINGS = 2, TEXT = 3, CROWD = 8;
+            var STEPS = chapters.length, RINGS = -9, TEXT = 2, CROWD = 7;
 
             var W = 0, H = 0, N = 0, forms = [], P = [], geo = {};
             var target = 0, pos = 0, running = false, visible = true, clock = 0, tick = 0;
@@ -645,7 +657,7 @@
 
             // live simulation state
             var sx, sy, home, svy, spd, fade, jump, liveA, liveB;
-            var entered = 0, made = 0, quit = 0, block = null;
+            var entered = 0, made = 0, quit = 0;
 
             // small seeded generator so the layout is the same on every visit
             function rng(seed) {
@@ -794,7 +806,7 @@
                     }
                 }
 
-                forms = [liveA, one, rings, text, names, masked, cards, docs, crowd, liveB];
+                forms = [liveA, one, text, names, masked, cards, docs, crowd, liveB];
 
                 // dot 0 is the one from the opening line: it stays lit all the way through
                 forms.forEach(function (f, idx) { f.c[0] = 1; f.a[0] = 1; if (idx !== CROWD) f.s[0] = 3.2; });
@@ -802,14 +814,12 @@
                 P = [];
                 for (i = 0; i < N; i++) P[i] = { x: sx[i], y: sy[i], lag: r(), ph: (i >> 3) * 1.7 };
 
-                var h = stage.getBoundingClientRect(), t = title.getBoundingClientRect();
-                block = { x: t.left - h.left + t.width / 2, y: H * (narrow ? 0.47 : 0.5), rx: t.width / 2 + Math.min(48, W * 0.04), ry: t.height / 2 + 26 };
             }
 
-            // one step of the toy simulation: walk right, steer round the headline
-            // and the cursor, and sometimes give up
+            // one step of the toy simulation: walk right, drift on slow
+            // currents, steer round the cursor, and sometimes give up
             function simulate() {
-                var rate = 0.26 / (W / 1.35), strength = Math.max(0, 1 - pos * 1.6);
+                var rate = 0.26 / (W / 1.35);
                 for (var i = 0; i < N; i++) {
                     if (fade[i] < 1) {
                         fade[i] -= 1 / 45; sx[i] += spd[i] * 0.25;
@@ -819,15 +829,8 @@
                         if (sx[i] >= 0) entered++;
                     } else {
                         var slow = 1, chance = rate;
-                        if (strength > 0.05) {
-                            var nx = (sx[i] - block.x) / block.rx, ny = (sy[i] - block.y) / block.ry;
-                            var d = Math.sqrt(nx * nx + ny * ny);
-                            if (d < 1.7) {
-                                var side = ny === 0 ? (home[i] < block.y ? -1 : 1) : (ny < 0 ? -1 : 1), push = (1.7 - d) / 1.7;
-                                svy[i] += side * push * (d < 1 ? 0.9 : 0.22) * strength;
-                                if (nx < 0) slow = 1 - push * 0.45;
-                            } else svy[i] += (home[i] - sy[i]) * 0.0006;
-                        } else svy[i] += (home[i] - sy[i]) * 0.0006;
+                        // drift along slow currents, and back towards the lane you started in
+                        svy[i] += (home[i] - sy[i]) * 0.0004 + Math.sin(sx[i] * 0.0045 + home[i] * 0.02 + tick * 0.004) * 0.06;
 
                         var px = sx[i] - pointer.x, py = sy[i] - pointer.y, pd = Math.sqrt(px * px + py * py);
                         if (pd < 110) {
@@ -945,10 +948,27 @@
                 if (!reduce && !running && visible && !document.hidden) { running = true; requestAnimationFrame(loop); }
             }
 
+            // When scrolling stops part-way between two chapters, glide to the
+            // nearer one so the dots always rest on a finished formation.
+            var idle = 0, held = false;
+            function rest() {
+                if (held) return;
+                var b = story.getBoundingClientRect(), span = story.offsetHeight - H;
+                if (span <= 0 || b.top > 0 || b.bottom < H - 2) return;
+                var y = window.scrollY + b.top + Math.round(target) / (STEPS - 1) * span;
+                if (Math.abs(y - window.scrollY) < 2) return;
+                window.scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+            }
+            function queueRest() { clearTimeout(idle); idle = setTimeout(rest, 170); }
+
             window.addEventListener('scroll', function () {
                 read();
                 if (reduce) { pos = target; live(); settle(); }
+                queueRest();
             }, { passive: true });
+            window.addEventListener('touchstart', function () { held = true; }, { passive: true });
+            window.addEventListener('touchend', function () { held = false; queueRest(); }, { passive: true });
+            window.addEventListener('touchcancel', function () { held = false; queueRest(); }, { passive: true });
             window.addEventListener('resize', measure);
             if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
             stage.addEventListener('pointermove', function (ev) {
