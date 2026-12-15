@@ -166,7 +166,7 @@
         /* pinned, scroll-driven version: only when the script is running */
         .js .story {
             position: relative;
-            height: 600vh;
+            height: 540vh;
         }
 
         .js .stage {
@@ -452,12 +452,6 @@
                 </div>
 
                 <div class="chapter">
-                    <p class="when"><b>2016</b><span class="dim">Chennai</span></p>
-                    <p class="line serif">Studied computer engineering and led the organisation of a 24-hour national hackathon.</p>
-                    <p class="tags">Rajalakshmi Institute of Technology. Organising head, SaaCHack 2019.</p>
-                </div>
-
-                <div class="chapter">
                     <p class="when"><b>2021</b><span class="dim">Zoho</span></p>
                     <p class="line serif">Built production language models serving more than 250,000 requests a day across Zoho products.</p>
                     <p class="tags">Member of Technical Staff, 2021 to 2023.</p>
@@ -507,7 +501,7 @@
             <h2>About</h2>
             <div class="words serif">
                 <p>I’m Sripaad, an AI engineer based in London. I moved to the UK in 2023 and work on taking AI research into production: systems that are evaluated, observable and dependable.</p>
-                <p>I am the Founding AI Engineer at <a href="https://openhumanlab.com">OpenHuman</a>, where growth teams test pricing, paywalls and offers on simulated customers before committing live traffic. The simulation at the top of this page is a simplified illustration.</p>
+                <p>I am the Founding AI Engineer at <a href="https://openhumanlab.com">OpenHuman</a>, where growth teams test pricing, paywalls and offers on simulated customers before committing live traffic.</p>
                 <p>Alongside my work I maintain open-source models that detect and mask personal data, and I serve as a hackathon judge. Outside work: badminton, acoustic guitar and Formula 1.</p>
             </div>
         </section>
@@ -592,11 +586,6 @@
                         <span>Heat Geek Hackathon</span>
                         <span class="end"><span>Winning team: AI for siting heat pumps</span><span>2024</span></span>
                     </div></li>
-                <li><div class="row">
-                        <span>Organising head</span>
-                        <span>SaaCHack</span>
-                        <span class="end"><span>24-hour national hackathon</span><span>2019</span></span>
-                    </div></li>
             </ul>
         </section>
 
@@ -633,7 +622,7 @@
             var ctx = canvas.getContext('2d');
             var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             var LIGHT = '#ECE8E0', EMBER = '#F08A3C';
-            var STEPS = chapters.length, RINGS = 2, TEXT = 3, CROWD = 8;
+            var STEPS = chapters.length, RINGS = -9, TEXT = 2, CROWD = 7;
 
             var W = 0, H = 0, N = 0, forms = [], P = [], geo = {};
             var target = 0, pos = 0, running = false, visible = true, clock = 0, tick = 0;
@@ -641,7 +630,7 @@
 
             // live simulation state
             var sx, sy, home, svy, spd, fade, jump, liveA, liveB;
-            var entered = 0, made = 0, quit = 0, block = null;
+            var entered = 0, made = 0, quit = 0, block = [];
 
             // small seeded generator so the layout is the same on every visit
             function rng(seed) {
@@ -790,7 +779,7 @@
                     }
                 }
 
-                forms = [liveA, one, rings, text, names, masked, cards, docs, crowd, liveB];
+                forms = [liveA, one, text, names, masked, cards, docs, crowd, liveB];
 
                 // dot 0 is the one from the opening line: it stays lit all the way through
                 forms.forEach(function (f, idx) { f.c[0] = 1; f.a[0] = 1; if (idx !== CROWD) f.s[0] = 3.2; });
@@ -798,14 +787,19 @@
                 P = [];
                 for (i = 0; i < N; i++) P[i] = { x: sx[i], y: sy[i], lag: r(), ph: (i >> 3) * 1.7 };
 
+                // the headline's lines, so visitors can dim as they pass behind the words
                 var h = stage.getBoundingClientRect(), t = title.getBoundingClientRect();
-                block = { x: t.left - h.left + t.width / 2, y: H * (narrow ? 0.47 : 0.5), rx: t.width / 2 + Math.min(48, W * 0.04), ry: t.height / 2 + 26 };
+                var mid = H * (narrow ? 0.47 : 0.5) - (t.top - h.top + t.height / 2);
+                block = Array.prototype.map.call(title.querySelectorAll('span'), function (el) {
+                    var q = el.getBoundingClientRect();
+                    return { x: q.left - h.left + q.width / 2, y: q.top - h.top + q.height / 2 + mid, hw: q.width / 2 + 10, hh: q.height / 2 - 2 };
+                });
             }
 
-            // one step of the toy simulation: walk right, steer round the headline
-            // and the cursor, and sometimes give up
+            // one step of the toy simulation: walk right, drift on slow
+            // currents, steer round the cursor, and sometimes give up
             function simulate() {
-                var rate = 0.26 / (W / 1.35), strength = Math.max(0, 1 - pos * 1.6);
+                var rate = 0.26 / (W / 1.35);
                 for (var i = 0; i < N; i++) {
                     if (fade[i] < 1) {
                         fade[i] -= 1 / 45; sx[i] += spd[i] * 0.25;
@@ -815,15 +809,8 @@
                         if (sx[i] >= 0) entered++;
                     } else {
                         var slow = 1, chance = rate;
-                        if (strength > 0.05) {
-                            var nx = (sx[i] - block.x) / block.rx, ny = (sy[i] - block.y) / block.ry;
-                            var d = Math.sqrt(nx * nx + ny * ny);
-                            if (d < 1.7) {
-                                var side = ny === 0 ? (home[i] < block.y ? -1 : 1) : (ny < 0 ? -1 : 1), push = (1.7 - d) / 1.7;
-                                svy[i] += side * push * (d < 1 ? 0.9 : 0.22) * strength;
-                                if (nx < 0) slow = 1 - push * 0.45;
-                            } else svy[i] += (home[i] - sy[i]) * 0.0006;
-                        } else svy[i] += (home[i] - sy[i]) * 0.0006;
+                        // drift along slow currents, and back towards the lane you started in
+                        svy[i] += (home[i] - sy[i]) * 0.0004 + Math.sin(sx[i] * 0.0045 + home[i] * 0.02 + tick * 0.004) * 0.06;
 
                         var px = sx[i] - pointer.x, py = sy[i] - pointer.y, pd = Math.sqrt(px * px + py * py);
                         if (pd < 110) {
@@ -835,8 +822,13 @@
                         if (i && Math.random() < chance) { fade[i] = 0.999; quit++; }
                         else if (sx[i] > W + 4) { made++; respawn(i); }
                     }
-                    var a = sx[i] < 0 ? 0 : fade[i];
-                    liveA.a[i] = a * 0.85; liveB.a[i] = a * 0.5;
+                    var a = sx[i] < 0 ? 0 : fade[i], veil = 1;
+                    for (var b = 0; b < block.length; b++) {
+                        var ex = Math.abs(sx[i] - block[b].x) - block[b].hw, ey = Math.abs(sy[i] - block[b].y) - block[b].hh;
+                        var gap = Math.sqrt((ex > 0 ? ex * ex : 0) + (ey > 0 ? ey * ey : 0)) / 46;
+                        if (gap < veil) veil = gap;
+                    }
+                    liveA.a[i] = a * 0.85 * (0.16 + 0.84 * veil * veil); liveB.a[i] = a * 0.5;
                 }
                 liveA.a[0] = liveB.a[0] = 1;
                 tick++;
