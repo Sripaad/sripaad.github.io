@@ -1,0 +1,37 @@
+# Sripaad Srinivasan
+
+> AI engineer based in London. Founding AI Engineer at OpenHuman, building simulated customers that let growth teams test pricing, paywalls and offers before committing live traffic. Previously Founding AI Engineer at Saturn (Y Combinator). Maintainer of open-source models that detect and mask personal data, downloaded more than 15 million times.
+
+This is the personal site of Sripaad Srinivasan: https://sripaad.com/
+
+## Experience
+
+- OpenHuman, Founding AI Engineer (current): simulated customers for growth decisions. Built the self-serve product end to end, from experiment setup to simulation results.
+- Saturn (Y Combinator), Founding AI Engineer, 2025 to 2026: built a suitability letter generation product for UK financial advice firms. More than 9,000 letters generated for 323 advisers at 116 firms.
+- SilkWork, Cofounder, 2024 to 2025: an AI platform for remote hiring. Led its product and engineering. Selected for Accelerate Cambridge at Cambridge Judge Business School.
+- Royal Holloway, University of London, MSc Artificial Intelligence, 2023 to 2024: Distinction, top 5% of cohort, on a scholarship. Dissertation model FocusNet, for zero-shot entity recognition.
+- Zoho, Member of Technical Staff, 2021 to 2023: production language models serving more than 250,000 requests a day.
+
+## Open source
+
+- [PII detection models](https://huggingface.co/Isotonic): four models covering up to 54 categories of personal data in four languages. Sole maintainer.
+- [ai4privacy](https://github.com/Sripaad/ai4privacy): training code for the PII models.
+- [GDPR-RAG](https://github.com/Sripaad/GDPR-RAG): retrieval and evaluations over the GDPR articles.
+- [MinHash LSH](https://github.com/Sripaad/MinHash-LSH-Deduplicate): near-duplicate removal for datasets.
+
+## Hackathons
+
+- Future Founders Hackathon, AWS: one of three judges, 11 teams.
+- Heat Geek Hackathon: winning team, Prize for Innovation, AI for siting heat pumps.
+
+## Profiles
+
+- [LinkedIn](https://www.linkedin.com/in/sripaad-srinivasan)
+- [GitHub](https://github.com/Sripaad)
+- [Hugging Face](https://huggingface.co/Isotonic)
+- [Kaggle](https://www.kaggle.com/sripaadsrinivasan)
+- [X](https://x.com/sripaad_)
+
+## Contact
+
+hello@sripaad.com
