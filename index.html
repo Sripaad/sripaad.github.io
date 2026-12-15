@@ -5,29 +5,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sripaad Srinivasan</title>
-    <meta name="description" content="Sripaad Srinivasan, founding AI engineer at OpenHuman in London. Agent systems, evaluation and privacy-preserving NLP.">
+    <meta name="description" content="Sripaad Srinivasan, founding AI engineer at OpenHuman in London. Multi-agent simulation, privacy-preserving AI and compact language models.">
     <meta name="color-scheme" content="dark">
     <meta name="theme-color" content="#0C0D10">
     <link rel="canonical" href="https://sripaad.com/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sripaad.com/">
     <meta property="og:title" content="Sripaad Srinivasan">
-    <meta property="og:description" content="Founding AI engineer at OpenHuman in London. I build crowds of simulated people.">
+    <meta property="og:description" content="Founding AI engineer at OpenHuman in London. I build AI that simulates how customers decide.">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:site" content="@sripaad_">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%230C0D10'/><circle cx='8' cy='8' r='2.6' fill='%23F08A3C'/></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..600&family=Newsreader:opsz,wght@6..72,300..500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0..1&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
     <style>
         :root {
             --night: #0C0D10;
             --light: #ECE8E0;
-            --dim: #8F8C86;
+            --dim: #96938D;
             --rule: rgba(236, 232, 224, 0.2);
             --ember: #F08A3C;
             --gutter: clamp(1.1rem, 2.2vw, 2rem);
-            --serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+            --serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
             --sans: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
             --ease: cubic-bezier(0.33, 1, 0.68, 1);
         }
@@ -84,17 +84,18 @@
             color: var(--dim);
         }
 
+        .serif {
+            font-family: var(--serif);
+            font-weight: 340;
+            font-variation-settings: "SOFT" 40, "WONK" 1;
+            letter-spacing: -0.015em;
+        }
+
         /* ---------- the story: a tall track with one pinned stage ---------- */
 
-        .story {
-            position: relative;
-        }
-
-        .stage {
-            position: relative;
-        }
-
-        .stage canvas {
+        .stage canvas,
+        .hint,
+        .tally {
             display: none;
         }
 
@@ -120,86 +121,52 @@
         }
 
         .chapter {
-            padding: 3rem var(--gutter);
-            max-width: 34rem;
+            padding: 2.4rem var(--gutter);
+            max-width: 36rem;
         }
 
-        .name {
-            font-family: var(--serif);
-            font-weight: 300;
-            font-size: clamp(1.55rem, 2.7vw, 2.5rem);
-            letter-spacing: 0.16em;
-            line-height: 1.2;
+        .lead h1 {
+            font-size: clamp(2.2rem, 5.1vw, 4.7rem);
+            line-height: 1.03;
+            letter-spacing: -0.022em;
         }
 
-        .name-rule {
+        .lead h1 span {
             display: block;
-            position: relative;
-            width: 9rem;
-            height: 1px;
-            margin: 1.4rem 0 1.3rem;
-            background: linear-gradient(90deg, var(--rule), transparent);
-        }
-
-        .name-rule::before {
-            content: "";
-            position: absolute;
-            left: 0;
-            top: -2px;
-            width: 5px;
-            height: 5px;
-            border-radius: 50%;
-            background: var(--ember);
         }
 
         .when {
             display: flex;
             align-items: baseline;
-            gap: 0.7rem;
+            flex-wrap: wrap;
+            gap: 0.2rem 0.7rem;
             margin-bottom: 0.7rem;
         }
 
         .when b {
             font-family: var(--serif);
             font-weight: 400;
+            font-variation-settings: "SOFT" 40, "WONK" 1;
             font-size: clamp(2rem, 3.2vw, 2.9rem);
             line-height: 1;
-            letter-spacing: -0.01em;
         }
 
         .line {
-            font-family: var(--serif);
-            font-weight: 300;
-            font-size: clamp(1.4rem, 2.15vw, 2rem);
-            line-height: 1.24;
-            letter-spacing: -0.005em;
+            font-size: clamp(1.4rem, 2.1vw, 1.95rem);
+            line-height: 1.22;
             text-wrap: balance;
         }
 
         .tags {
             margin-top: 0.9rem;
             color: var(--dim);
-        }
-
-        .mail {
-            font-family: var(--serif);
-            font-weight: 300;
-            font-size: clamp(1.5rem, 3.3vw, 3rem);
-            line-height: 1.1;
-            overflow-wrap: anywhere;
-        }
-
-        .mail:hover {
-            color: var(--ember);
-        }
-
-        .hint {
-            display: none;
+            max-width: 27rem;
         }
 
         /* pinned, scroll-driven version: only when the script is running */
         .js .story {
-            height: 760vh;
+            position: relative;
+            height: 600vh;
         }
 
         .js .stage {
@@ -226,15 +193,6 @@
             z-index: 2;
         }
 
-        .js .corner .who {
-            opacity: 0;
-            transition: opacity 0.6s ease;
-        }
-
-        .js .past-intro .corner .who {
-            opacity: 1;
-        }
-
         .js .chapter {
             position: absolute;
             left: max(var(--gutter), 7.5vw);
@@ -243,52 +201,97 @@
             padding: 0;
             opacity: 0;
             visibility: hidden;
+            transform: translateY(calc(-50% + var(--shift, 0px)));
             will-change: transform, opacity;
         }
 
-        .js .hint {
-            display: block;
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 1.4rem;
+        .js .chapter.lead {
+            left: 50%;
+            width: min(92vw, 62rem);
+            max-width: none;
             text-align: center;
-            font-size: 0.95rem;
-            color: var(--dim);
-            transition: opacity 0.6s ease;
+            transform: translate(-50%, calc(-50% + var(--shift, 0px)));
         }
 
-        .js .past-intro .hint {
+        .js .hint,
+        .js .tally {
+            display: block;
+            position: absolute;
+            bottom: 1.3rem;
+            font-size: 0.95rem;
+            color: var(--dim);
+            transition: opacity 0.5s ease;
+        }
+
+        .js .hint {
+            left: 0;
+            right: 0;
+            text-align: center;
+        }
+
+        .js .tally {
+            left: var(--gutter);
+            font-variant-numeric: tabular-nums;
+        }
+
+        .js .tally.right {
+            left: auto;
+            right: var(--gutter);
+        }
+
+        .tally b {
+            font-weight: 500;
+            color: var(--light);
+        }
+
+        .js .past-intro .hint,
+        .js .past-intro .tally {
             opacity: 0;
         }
 
-        /* ---------- the short version ---------- */
+        /* ---------- after the story: plain sections ---------- */
 
-        .short {
-            padding: clamp(4rem, 12vh, 8rem) var(--gutter) 0;
+        main > section:not(.story) {
+            padding: 0 var(--gutter);
+        }
+
+        .hello {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1.5rem var(--gutter);
             border-top: 1px solid var(--rule);
         }
 
-        .short > h2 {
-            font-family: var(--serif);
-            font-weight: 300;
-            font-size: clamp(2rem, 3.4vw, 3rem);
-            line-height: 1.05;
-            margin-bottom: 0.5rem;
+        .hello h2 {
+            color: var(--dim);
+            padding-top: clamp(4rem, 12vh, 8rem);
         }
 
-        .short > p {
-            max-width: 34rem;
-            color: var(--dim);
+        .hello .words {
+            grid-column: 2 / 4;
+            max-width: 23em;
+            padding: clamp(4rem, 12vh, 8rem) 0;
+            font-size: clamp(1.45rem, 2.25vw, 2.05rem);
+            line-height: 1.24;
+        }
+
+        .hello .words p + p {
+            margin-top: 0.9em;
+        }
+
+        .hello a:hover,
+        .mail:hover {
+            color: var(--ember);
         }
 
         .list {
-            padding-top: clamp(2.5rem, 7vh, 4.5rem);
+            padding-bottom: clamp(3.5rem, 10vh, 6.5rem);
         }
 
-        .list h3 {
-            color: var(--dim);
-            padding-bottom: 0.6rem;
+        .list h2 {
+            font-size: clamp(2rem, 3.4vw, 3rem);
+            line-height: 1.05;
+            padding-bottom: 1.4rem;
             border-bottom: 1px solid var(--rule);
         }
 
@@ -323,11 +326,32 @@
             outline: none;
         }
 
-        .links {
+        .hi {
+            padding-top: clamp(3rem, 10vh, 7rem);
+            padding-bottom: clamp(4rem, 12vh, 8rem);
+            border-top: 1px solid var(--rule);
+            text-align: center;
+        }
+
+        .hi h2 {
+            color: var(--dim);
+            margin-bottom: 0.6rem;
+        }
+
+        .mail {
+            font-size: clamp(1.7rem, 5.4vw, 5rem);
+            line-height: 1.05;
+            text-decoration-thickness: 0.035em;
+            text-underline-offset: 0.12em;
+            overflow-wrap: anywhere;
+        }
+
+        .hi ul {
             display: flex;
+            justify-content: center;
             flex-wrap: wrap;
             gap: 0.6rem 1.6rem;
-            padding: clamp(2.5rem, 7vh, 4.5rem) 0;
+            margin-top: 2.2rem;
         }
 
         footer {
@@ -343,8 +367,8 @@
 
         @media (prefers-reduced-motion: reduce) {
             .row,
-            .js .corner .who,
-            .js .hint {
+            .js .hint,
+            .js .tally {
                 transition: none;
             }
         }
@@ -353,12 +377,34 @@
             .js .chapter {
                 left: var(--gutter);
                 right: var(--gutter);
-                top: 73%;
+                top: 74%;
                 width: auto;
             }
 
+            .js .chapter.lead {
+                left: 50%;
+                right: auto;
+                top: 47%;
+                width: 92vw;
+            }
+
+            .js .tally.right,
             .corner nav a:first-child {
                 display: none;
+            }
+
+            .js .hint {
+                bottom: 3.2rem;
+            }
+
+            .hello {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .hello .words {
+                grid-column: auto;
+                padding-top: 1.2rem;
             }
 
             .row {
@@ -390,128 +436,182 @@
                 <canvas aria-hidden="true"></canvas>
 
                 <div class="corner">
-                    <a class="who" href="#story">Sripaad Srinivasan</a>
+                    <a href="#story">sripaad.com</a>
                     <nav aria-label="Sections">
-                        <a href="#short">Skip to the short version</a>
-                        <a href="#short-links">Say hi</a>
+                        <a href="#hello">Skip the story</a>
+                        <a href="#work">Work</a>
+                        <a href="#hi">Say hi</a>
                     </nav>
                 </div>
 
+                <div class="chapter lead">
+                    <h1 class="serif"><span>Sripaad Srinivasan</span> <span>builds AI that simulates</span> <span>how customers decide.</span></h1>
+                </div>
+
                 <div class="chapter">
-                    <h1 class="name">Sripaad Srinivasan</h1>
-                    <span class="name-rule" aria-hidden="true"></span>
-                    <p class="line">This dot is me.</p>
+                    <p class="line serif">It started with one. This dot is me.</p>
+                </div>
+
+                <div class="chapter">
+                    <p class="when"><b>2016</b><span class="dim">Chennai</span></p>
+                    <p class="line serif">Computer engineering by day. The rest of the time, getting people in a room: I ran a 24-hour national hackathon.</p>
+                    <p class="tags">Rajalakshmi Institute of Technology. Organising head, SaaCHack 2019.</p>
                 </div>
 
                 <div class="chapter">
                     <p class="when"><b>2021</b><span class="dim">Zoho</span></p>
-                    <p class="line">First job. I taught machines to read.</p>
-                    <p class="tags">Production NLP, 250k+ requests a day</p>
+                    <p class="line serif">First job. Language models that real customers leaned on, 250,000 times a day.</p>
+                    <p class="tags">What it taught me: accuracy is not enough. A model has to hold up outside the lab.</p>
                 </div>
 
                 <div class="chapter">
-                    <p class="when"><b>2023</b><span class="dim">Royal Holloway</span></p>
-                    <p class="line">Went back to school for a master’s in AI. Learned to pick the names out of the noise.</p>
-                    <p class="tags">MSc with distinction, zero-shot NER</p>
+                    <p class="when"><b>2023</b><span class="dim">Royal Holloway, London</span></p>
+                    <p class="line serif">Moved to the UK to learn research. My dissertation model was small, and it beat ChatGPT at finding things it was never trained to find.</p>
+                    <p class="tags">MSc AI on a scholarship, Distinction, top 5%. FocusNet: 62.6 F1 against 47.5 on zero-shot entity recognition.</p>
                 </div>
 
                 <div class="chapter">
-                    <p class="when"><b>2024</b><span class="dim">AI4Privacy</span></p>
-                    <p class="line">Then I taught them to look away. Models that find personal data and mask it.</p>
-                    <p class="tags">Open models on Hugging Face, 14M+ downloads</p>
+                    <p class="when"><b>Since 2023</b><span class="dim">Open source</span></p>
+                    <p class="line serif">On my own time I built models that find personal data and mask it. They have been downloaded more than 15 million times.</p>
+                    <p class="tags">Four open models, 54 kinds of personal data, four languages. Interned with Ai4Privacy in 2024.</p>
                 </div>
 
                 <div class="chapter">
-                    <p class="when"><b>2025</b><span class="dim">Saturn, YC 24</span></p>
-                    <p class="line">Founding engineer. Agents that read the paperwork: a 40-hour review, done in 15 minutes.</p>
-                    <p class="tags">Document intelligence for regulated fintech</p>
+                    <p class="when"><b>2024</b><span class="dim">SilkWork</span></p>
+                    <p class="line serif">Co-founded a company: AI for hiring, taken into Cambridge’s accelerator. It taught me a working prototype is not yet a product.</p>
+                    <p class="tags">Co-founder and CTO. Same year: led the team that won the Prize for Innovation at the Heat Geek Hackathon.</p>
+                </div>
+
+                <div class="chapter">
+                    <p class="when"><b>2025</b><span class="dim">Saturn, Y Combinator</span></p>
+                    <p class="line serif">Founding AI engineer. I built the platform that writes suitability letters for UK financial advisers, each in its own firm’s style.</p>
+                    <p class="tags">Around 10,000 letters for 323 advisers at 116 firms by July 2026.</p>
                 </div>
 
                 <div class="chapter">
                     <p class="when"><b>Now</b><span class="dim">OpenHuman, London</span></p>
-                    <p class="line">Now I build crowds. Thousands of simulated people who try a product before the real ones do.</p>
+                    <p class="line serif">Now I build crowds: simulated customers who show how a price or a paywall will land before it ships.</p>
                     <p class="tags">One of them is still me.</p>
                 </div>
 
                 <div class="chapter">
-                    <p class="line">That’s the story so far. Say hi.</p>
-                    <span class="name-rule" aria-hidden="true"></span>
-                    <a class="mail" href="mailto:sripaad751@gmail.com">sripaad751@gmail.com</a>
+                    <p class="when"><b>Next</b><span class="dim">From London</span></p>
+                    <p class="line serif">Models that learn how people really decide, not what they say they will do.</p>
+                    <p class="tags">That is the story so far. The plain version is below.</p>
                 </div>
 
-                <p class="hint" aria-hidden="true">Scroll</p>
+                <p class="tally" aria-hidden="true"><b id="entered">0</b> simulated visitors, <b id="made">0%</b> made it across</p>
+                <p class="hint" aria-hidden="true">Scroll for the story</p>
+                <p class="tally right" aria-hidden="true">Your cursor is in their way</p>
             </div>
         </section>
 
-        <section class="short" id="short">
-            <h2>The short version</h2>
-            <p>Founding AI engineer at OpenHuman in London. I build agent systems that are evaluated, observable and reliable in production. Off the clock it’s badminton, an acoustic guitar, and Formula 1 on Sundays.</p>
-
-            <div class="list">
-                <h3>Where I’ve worked</h3>
-                <ol>
-                    <li><a class="row" href="https://openhumanlab.com">
-                            <span>Founding AI Engineer</span>
-                            <span>OpenHuman</span>
-                            <span class="end"><span>Agent simulations of real users</span><span>2026 to now</span></span>
-                        </a></li>
-                    <li><a class="row" href="https://www.ycombinator.com/companies/saturn">
-                            <span>Founding AI Engineer</span>
-                            <span>Saturn (YC 24)</span>
-                            <span class="end"><span>Document agents for regulated fintech</span><span>2025 to 2026</span></span>
-                        </a></li>
-                    <li><a class="row" href="https://ai4privacy.com/">
-                            <span>NLP Research Engineer</span>
-                            <span>AI4Privacy</span>
-                            <span class="end"><span>Privacy-preserving NER models</span><span>2024</span></span>
-                        </a></li>
-                    <li><div class="row">
-                            <span>MSc Artificial Intelligence, Distinction</span>
-                            <span>Royal Holloway</span>
-                            <span class="end"><span>Zero-shot NER dissertation</span><span>2023 to 2024</span></span>
-                        </div></li>
-                    <li><a class="row" href="https://www.zoho.com/">
-                            <span>Deep Learning Engineer</span>
-                            <span>Zoho</span>
-                            <span class="end"><span>NLP at 250k+ requests a day</span><span>2021 to 2023</span></span>
-                        </a></li>
-                </ol>
+        <section class="hello" id="hello">
+            <h2>Hello</h2>
+            <div class="words serif">
+                <p>Hi, I’m Sripaad. I moved to London in 2023 to turn AI research into products people use. I like systems you can trust in production: evaluated, observable and a little bit boring.</p>
+                <p>By day I’m the founding AI engineer at <a href="https://openhumanlab.com">OpenHuman</a>, where growth teams test pricing, paywalls and offers on simulated customers before spending real traffic. The dots up top are a toy version.</p>
+                <p>Outside work I maintain open models that find and mask personal data, judge the odd hackathon, play badminton and an acoustic guitar, and watch Formula 1 on Sundays.</p>
             </div>
+        </section>
 
-            <div class="list">
-                <h3>Some things I made</h3>
-                <ul>
-                    <li><a class="row" href="https://huggingface.co/Isotonic">
-                            <span>Isotonic</span>
-                            <span>PII detection models, 14M+ downloads</span>
-                            <span class="end"><span></span><span>Hugging Face</span></span>
-                        </a></li>
-                    <li><a class="row" href="https://github.com/Sripaad/ai4privacy">
-                            <span>ai4privacy</span>
-                            <span>Masks personal data in text</span>
-                            <span class="end"><span></span><span>GitHub</span></span>
-                        </a></li>
-                    <li><a class="row" href="https://github.com/Sripaad/GDPR-RAG">
-                            <span>GDPR-RAG</span>
-                            <span>Retrieval and evals over the GDPR articles</span>
-                            <span class="end"><span></span><span>GitHub</span></span>
-                        </a></li>
-                    <li><a class="row" href="https://github.com/Sripaad/MinHash-LSH-Deduplicate">
-                            <span>MinHash LSH</span>
-                            <span>Near-duplicate removal for datasets</span>
-                            <span class="end"><span></span><span>GitHub</span></span>
-                        </a></li>
-                </ul>
-            </div>
+        <section class="list" id="work">
+            <h2 class="serif">Where I’ve worked</h2>
+            <ol>
+                <li><a class="row" href="https://openhumanlab.com">
+                        <span>Founding AI Engineer</span>
+                        <span>OpenHuman</span>
+                        <span class="end"><span>Simulated customers for growth decisions</span><span>2026 to now</span></span>
+                    </a></li>
+                <li><a class="row" href="https://www.saturnos.com/">
+                        <span>Founding AI Engineer</span>
+                        <span>Saturn (Y Combinator)</span>
+                        <span class="end"><span>Suitability letters for UK advice firms</span><span>2025 to 2026</span></span>
+                    </a></li>
+                <li><a class="row" href="https://www.silkwork.uk/">
+                        <span>Co-founder and CTO</span>
+                        <span>SilkWork</span>
+                        <span class="end"><span>AI for hiring, Accelerate Cambridge</span><span>2024 to 2025</span></span>
+                    </a></li>
+                <li><a class="row" href="https://www.ai4privacy.com/">
+                        <span>Intern</span>
+                        <span>Ai4Privacy</span>
+                        <span class="end"><span>Open privacy datasets and models</span><span>2024</span></span>
+                    </a></li>
+                <li><div class="row">
+                        <span>MSc Artificial Intelligence</span>
+                        <span>Royal Holloway, University of London</span>
+                        <span class="end"><span>Distinction, top 5% of cohort</span><span>2023 to 2024</span></span>
+                    </div></li>
+                <li><a class="row" href="https://www.zoho.com/">
+                        <span>Member of Technical Staff</span>
+                        <span>Zoho</span>
+                        <span class="end"><span>Production NLP, 250k+ requests a day</span><span>2021 to 2023</span></span>
+                    </a></li>
+            </ol>
+        </section>
 
-            <ul class="links" id="short-links">
-                <li><a href="mailto:sripaad751@gmail.com">sripaad751@gmail.com</a></li>
+        <section class="list" id="made">
+            <h2 class="serif">Some things I made</h2>
+            <ul>
+                <li><a class="row" href="https://huggingface.co/Isotonic">
+                        <span>PII detection models</span>
+                        <span>Four models, 54 PII classes, 15M+ downloads</span>
+                        <span class="end"><span></span><span>Hugging Face</span></span>
+                    </a></li>
+                <li><div class="row">
+                        <span>FocusNet</span>
+                        <span>Compact zero-shot entity recognition</span>
+                        <span class="end"><span></span><span>MSc dissertation</span></span>
+                    </div></li>
+                <li><a class="row" href="https://github.com/Sripaad/ai4privacy">
+                        <span>ai4privacy</span>
+                        <span>Masks personal data in text</span>
+                        <span class="end"><span></span><span>GitHub</span></span>
+                    </a></li>
+                <li><a class="row" href="https://github.com/Sripaad/GDPR-RAG">
+                        <span>GDPR-RAG</span>
+                        <span>Retrieval and evals over the GDPR articles</span>
+                        <span class="end"><span></span><span>GitHub</span></span>
+                    </a></li>
+                <li><a class="row" href="https://github.com/Sripaad/MinHash-LSH-Deduplicate">
+                        <span>MinHash LSH</span>
+                        <span>Near-duplicate removal for datasets</span>
+                        <span class="end"><span></span><span>GitHub</span></span>
+                    </a></li>
+            </ul>
+        </section>
+
+        <section class="list" id="hackathons">
+            <h2 class="serif">Hackathons</h2>
+            <ul>
+                <li><div class="row">
+                        <span>Judge</span>
+                        <span>Future Founders Hackathon</span>
+                        <span class="end"><span>One of three judges, 11 teams</span><span>2026</span></span>
+                    </div></li>
+                <li><div class="row">
+                        <span>Winner, Prize for Innovation</span>
+                        <span>Heat Geek Hackathon</span>
+                        <span class="end"><span>Led the team: AI for heat pump surveys</span><span>2024</span></span>
+                    </div></li>
+                <li><div class="row">
+                        <span>Organising head</span>
+                        <span>SaaCHack</span>
+                        <span class="end"><span>24-hour national hackathon</span><span>2019</span></span>
+                    </div></li>
+            </ul>
+        </section>
+
+        <section class="hi" id="hi">
+            <h2>Say hi</h2>
+            <a class="mail serif" href="mailto:sripaad751@gmail.com">sripaad751@gmail.com</a>
+            <ul>
                 <li><a href="https://github.com/Sripaad">GitHub</a></li>
                 <li><a href="https://www.linkedin.com/in/sripaad-srinivasan">LinkedIn</a></li>
                 <li><a href="https://x.com/sripaad_">X</a></li>
                 <li><a href="https://huggingface.co/Isotonic">Hugging Face</a></li>
                 <li><a href="https://www.kaggle.com/sripaadsrinivasan">Kaggle</a></li>
-                <li><a href="src/sripaad_srinivasan.pdf">Resume (PDF)</a></li>
             </ul>
         </section>
     </main>
@@ -522,21 +622,29 @@
     </footer>
 
     <script>
-        // The story is one pinned canvas of dots. Scrolling moves them from one
-        // formation to the next: a single dot, lines of text, the names in that
-        // text, the names masked, a stack of documents, a crowd, and dust.
+        // The story is one pinned canvas of dots. It opens and closes on a live
+        // toy simulation (visitors crossing the page). In between, scrolling
+        // moves the same dots through one formation per chapter.
         (function () {
             var story = document.getElementById('story');
             var stage = story.querySelector('.stage');
             var canvas = stage.querySelector('canvas');
             var chapters = Array.prototype.slice.call(stage.querySelectorAll('.chapter'));
+            var title = stage.querySelector('.lead h1');
+            var elEntered = document.getElementById('entered');
+            var elMade = document.getElementById('made');
             var ctx = canvas.getContext('2d');
             var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             var LIGHT = '#ECE8E0', EMBER = '#F08A3C';
-            var STEPS = chapters.length;      // one formation per chapter
+            var STEPS = chapters.length, RINGS = 2, TEXT = 3, CROWD = 8;
 
-            var W = 0, H = 0, N = 0, forms = [], P = [];
-            var target = 0, pos = 0, running = false, visible = true, clock = 0;
+            var W = 0, H = 0, N = 0, forms = [], P = [], geo = {};
+            var target = 0, pos = 0, running = false, visible = true, clock = 0, tick = 0;
+            var pointer = { x: -999, y: -999 };
+
+            // live simulation state
+            var sx, sy, home, svy, spd, fade, jump, liveA, liveB;
+            var entered = 0, made = 0, quit = 0, block = null;
 
             // small seeded generator so the layout is the same on every visit
             function rng(seed) {
@@ -562,11 +670,36 @@
                 var x0 = cx - bw / 2, y0 = cy - bh / 2;
                 var r = rng(7), i, k;
 
-                // 0: everyone hidden behind one dot
+                // live: visitors crossing the page (positions filled in by simulate)
+                sx = new Float32Array(N); sy = new Float32Array(N); home = new Float32Array(N);
+                svy = new Float32Array(N); spd = new Float32Array(N); fade = new Float32Array(N); jump = new Uint8Array(N);
+                for (i = 0; i < N; i++) {
+                    sx[i] = r() * W * 1.3 - W * 0.3; home[i] = sy[i] = H * (0.06 + r() * 0.88);
+                    spd[i] = 0.8 + r() * 1.1; fade[i] = 1;
+                }
+                sx[0] = W * 0.12; home[0] = sy[0] = H * 0.3;
+                made = quit = 0; entered = 0;
+                for (i = 0; i < N; i++) if (sx[i] >= 0) entered++;
+                liveA = blank(); liveB = blank();
+                liveA.x = liveB.x = sx; liveA.y = liveB.y = sy;
+                for (i = 0; i < N; i++) { liveA.s[i] = liveB.s[i] = 1.9; }
+
+                // everyone hidden behind one dot
                 var one = blank();
                 for (i = 0; i < N; i++) { one.x[i] = cx + (r() - 0.5) * 3; one.y[i] = cy + (r() - 0.5) * 3; one.s[i] = 1.6; }
 
-                // 1-3: a page of text, word by word
+                // people gathered in rings round that dot (turned slowly in live())
+                var rings = blank(), R = Math.min(bw, bh) * 0.52;
+                geo.ang = new Float32Array(N); geo.rad = new Float32Array(N); geo.dir = new Float32Array(N);
+                for (i = 0; i < N; i++) {
+                    var ring = 1 + Math.floor(r() * 5);
+                    geo.ang[i] = r() * 6.2832; geo.rad[i] = R * (0.16 + ring * 0.168) + (r() - 0.5) * 9;
+                    geo.dir[i] = ring % 2 ? 1 : -1;
+                    rings.a[i] = 0.9 - ring * 0.11; rings.s[i] = 1.6;
+                }
+                geo.rad[0] = 0; geo.cx = cx; geo.cy = cy;
+
+                // a page of text, word by word; then its names; then the names masked
                 var words = [], lines = 10, gap = bh / (lines - 1), total = 0;
                 for (k = 0; k < lines; k++) {
                     var x = 0, limit = k === lines - 1 ? 0.55 : 1;
@@ -578,6 +711,7 @@
                         x += len + 0.028;
                     }
                 }
+                geo.x0 = x0; geo.y0 = y0; geo.bw = bw; geo.gap = gap; geo.lines = lines;
                 var text = blank(), names = blank(), masked = blank();
                 var wi = 0, used = 0, quota = 0;
                 for (i = 0; i < N; i++) {
@@ -593,28 +727,55 @@
                     if (++used >= quota && wi < words.length - 1) { wi++; used = 0; quota = 0; }
                 }
 
-                // 4: three documents, each with one line picked out
+                // a wall of candidate cards, one picked out
+                var cards = blank(), cols = narrow ? 3 : 4, rows = 3;
+                var cwd = bw / cols, chg = bh / rows, kw = cwd * 0.8, kh = chg * 0.76;
+                for (i = 0; i < N; i++) {
+                    var card = i % (cols * rows), left = x0 + (card % cols) * cwd + (cwd - kw) / 2;
+                    var top = y0 + Math.floor(card / cols) * chg + (chg - kh) / 2;
+                    var pick = card === cols + 1, part = r();
+                    cards.s[i] = 1.5; cards.c[i] = pick ? 1 : 0;
+                    if (part < 0.3) {
+                        var d = r() * 2 * (kw + kh);
+                        if (d < kw) { cards.x[i] = left + d; cards.y[i] = top; }
+                        else if (d < kw + kh) { cards.x[i] = left + kw; cards.y[i] = top + d - kw; }
+                        else if (d < 2 * kw + kh) { cards.x[i] = left + d - kw - kh; cards.y[i] = top + kh; }
+                        else { cards.x[i] = left; cards.y[i] = top + d - 2 * kw - kh; }
+                        cards.a[i] = pick ? 1 : 0.4;
+                    } else if (part < 0.55) {
+                        var ha = r() * 6.2832, hr = Math.sqrt(r()) * kh * 0.15;
+                        cards.x[i] = left + kw * 0.24 + Math.cos(ha) * hr; cards.y[i] = top + kh * 0.34 + Math.sin(ha) * hr;
+                        cards.a[i] = pick ? 1 : 0.7;
+                    } else {
+                        var ln = Math.floor(r() * 4), lx = ln < 2 ? 0.46 : 0.12, lw = ln < 2 ? 0.42 : (ln === 3 ? 0.5 : 0.76);
+                        cards.x[i] = left + kw * (lx + r() * lw);
+                        cards.y[i] = top + kh * (ln < 2 ? 0.26 + ln * 0.17 : 0.66 + (ln - 2) * 0.16) + (r() - 0.5) * 2;
+                        cards.a[i] = pick ? 1 : 0.55;
+                    }
+                }
+
+                // three documents, each with one line picked out
                 var docs = blank(), pw = bw * 0.27, ph = Math.min(bh, pw * 1.42), pgap = (bw - pw * 3) / 2;
                 for (i = 0; i < N; i++) {
-                    var page = i % 3, left = x0 + page * (pw + pgap), top = cy - ph / 2;
+                    var page = i % 3, dl = x0 + page * (pw + pgap), dt = cy - ph / 2;
                     docs.a[i] = 0.7; docs.s[i] = 1.5;
                     if (r() < 0.3) {
-                        var d = r() * 2 * (pw + ph);
-                        if (d < pw) { docs.x[i] = left + d; docs.y[i] = top; }
-                        else if (d < pw + ph) { docs.x[i] = left + pw; docs.y[i] = top + d - pw; }
-                        else if (d < 2 * pw + ph) { docs.x[i] = left + d - pw - ph; docs.y[i] = top + ph; }
-                        else { docs.x[i] = left; docs.y[i] = top + d - 2 * pw - ph; }
+                        var e = r() * 2 * (pw + ph);
+                        if (e < pw) { docs.x[i] = dl + e; docs.y[i] = dt; }
+                        else if (e < pw + ph) { docs.x[i] = dl + pw; docs.y[i] = dt + e - pw; }
+                        else if (e < 2 * pw + ph) { docs.x[i] = dl + e - pw - ph; docs.y[i] = dt + ph; }
+                        else { docs.x[i] = dl; docs.y[i] = dt + e - 2 * pw - ph; }
                         docs.a[i] = 0.45;
                     } else {
                         var row = Math.floor(r() * 9), found = row === (page * 2 + 2);
                         var width = (row === 8 ? 0.45 : 0.78) * pw;
-                        docs.x[i] = left + pw * 0.11 + r() * width;
-                        docs.y[i] = top + ph * (0.13 + row * 0.092) + (r() - 0.5) * (found ? 7 : 2);
+                        docs.x[i] = dl + pw * 0.11 + r() * width;
+                        docs.y[i] = dt + ph * (0.13 + row * 0.092) + (r() - 0.5) * (found ? 7 : 2);
                         docs.c[i] = found ? 1 : 0; docs.a[i] = found ? 1 : 0.6;
                     }
                 }
 
-                // 5: a crowd of little figures, eight dots each
+                // a crowd of little figures, eight dots each
                 var crowd = blank(), body = [[0, -6.3, 2.3], [0, -4.5, 1.6], [-1.15, -4.1, 1.4], [1.15, -4.1, 1.4], [0, -3.2, 1.6], [0, -2.1, 1.6], [-0.7, -0.7, 1.4], [0.7, -0.7, 1.4]];
                 var people = Math.floor(N / 8), cw = bw * 1.3, ch = bh * 1.05;
                 for (k = 0; k < people; k++) {
@@ -632,20 +793,84 @@
                     }
                 }
 
-                // 6: dust
-                var dust = blank();
-                for (i = 0; i < N; i++) { dust.x[i] = r() * W; dust.y[i] = r() * H; dust.a[i] = 0.06 + r() * 0.22; dust.s[i] = 1 + r() * 0.8; }
-                dust.x[0] = narrow ? W * 0.5 : W * 0.68; dust.y[0] = narrow ? H * 0.36 : H * 0.5;
-
-                forms = [one, text, names, masked, docs, crowd, dust];
+                forms = [liveA, one, rings, text, names, masked, cards, docs, crowd, liveB];
 
                 // dot 0 is the one from the opening line: it stays lit all the way through
-                forms.forEach(function (f, idx) { f.c[0] = 1; f.a[0] = 1; f.s[0] = idx === 5 ? f.s[0] : 3.2; });
+                forms.forEach(function (f, idx) { f.c[0] = 1; f.a[0] = 1; if (idx !== CROWD) f.s[0] = 3.2; });
 
-                var keep = P.length === N;
-                if (!keep) P = [];
-                for (i = 0; i < N; i++) {
-                    if (!keep) P[i] = { x: one.x[i], y: one.y[i], lag: r(), ph: r() * 6.28 };
+                P = [];
+                for (i = 0; i < N; i++) P[i] = { x: sx[i], y: sy[i], lag: r(), ph: (i >> 3) * 1.7 };
+
+                var h = stage.getBoundingClientRect(), t = title.getBoundingClientRect();
+                block = { x: t.left - h.left + t.width / 2, y: H * (narrow ? 0.47 : 0.5), rx: t.width / 2 + Math.min(48, W * 0.04), ry: t.height / 2 + 26 };
+            }
+
+            // one step of the toy simulation: walk right, steer round the headline
+            // and the cursor, and sometimes give up
+            function simulate() {
+                var rate = 0.26 / (W / 1.35), strength = Math.max(0, 1 - pos * 1.6);
+                for (var i = 0; i < N; i++) {
+                    if (fade[i] < 1) {
+                        fade[i] -= 1 / 45; sx[i] += spd[i] * 0.25;
+                        if (fade[i] <= 0) respawn(i);
+                    } else if (sx[i] < 0) {
+                        sx[i] += spd[i];
+                        if (sx[i] >= 0) entered++;
+                    } else {
+                        var slow = 1, chance = rate;
+                        if (strength > 0.05) {
+                            var nx = (sx[i] - block.x) / block.rx, ny = (sy[i] - block.y) / block.ry;
+                            var d = Math.sqrt(nx * nx + ny * ny);
+                            if (d < 1.7) {
+                                var side = ny === 0 ? (home[i] < block.y ? -1 : 1) : (ny < 0 ? -1 : 1), push = (1.7 - d) / 1.7;
+                                svy[i] += side * push * (d < 1 ? 0.9 : 0.22) * strength;
+                                if (nx < 0) slow = 1 - push * 0.45;
+                            } else svy[i] += (home[i] - sy[i]) * 0.0006;
+                        } else svy[i] += (home[i] - sy[i]) * 0.0006;
+
+                        var px = sx[i] - pointer.x, py = sy[i] - pointer.y, pd = Math.sqrt(px * px + py * py);
+                        if (pd < 110) {
+                            var f = (110 - pd) / 110;
+                            svy[i] += (py < 0 ? -1 : 1) * f * 0.5; slow *= 1 - f * 0.5; chance = rate * 20;
+                        }
+                        svy[i] = svy[i] * 0.9 + Math.sin(tick * 0.02 + i) * 0.012;
+                        sx[i] += spd[i] * slow; sy[i] += svy[i];
+                        if (i && Math.random() < chance) { fade[i] = 0.999; quit++; }
+                        else if (sx[i] > W + 4) { made++; respawn(i); }
+                    }
+                    var a = sx[i] < 0 ? 0 : fade[i];
+                    liveA.a[i] = a * 0.85; liveB.a[i] = a * 0.5;
+                }
+                liveA.a[0] = liveB.a[0] = 1;
+                tick++;
+            }
+
+            function respawn(i) {
+                sx[i] = -4 - Math.random() * 90; home[i] = sy[i] = H * (0.06 + Math.random() * 0.88);
+                svy[i] = 0; fade[i] = 1; jump[i] = 1;
+            }
+
+            // the parts of formations that move by themselves
+            function live() {
+                if (pos < 1.05 || pos > STEPS - 2.05) {
+                    simulate();
+                    if (tick % 12 === 0) {
+                        elEntered.textContent = entered.toLocaleString('en-GB');
+                        elMade.textContent = (made ? Math.round(made / (made + quit) * 100) : 0) + '%';
+                    }
+                }
+                if (pos > RINGS - 1 && pos < RINGS + 1) {
+                    var f = forms[RINGS], turn = clock * 0.00007;
+                    for (var i = 0; i < N; i++) {
+                        var a = geo.ang[i] + turn * geo.dir[i];
+                        f.x[i] = geo.cx + Math.cos(a) * geo.rad[i]; f.y[i] = geo.cy + Math.sin(a) * geo.rad[i];
+                    }
+                }
+                if (pos > TEXT - 1 && pos < TEXT + 1) {
+                    // dot 0 reads the page, line by line
+                    var span = 2400, ln = Math.floor(clock / span) % geo.lines;
+                    forms[TEXT].x[0] = geo.x0 + (clock % span) / span * geo.bw * (ln === geo.lines - 1 ? 0.55 : 1);
+                    forms[TEXT].y[0] = geo.y0 + ln * geo.gap - 7;
                 }
             }
 
@@ -656,7 +881,7 @@
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
                 build();
                 read();
-                if (reduce) { pos = target; settle(); }
+                if (reduce) { for (var k = 0; k < 900; k++) simulate(); live(); pos = target; settle(); }
             }
 
             function read() {
@@ -668,19 +893,21 @@
             function ease(v) { v = v < 0 ? 0 : v > 1 ? 1 : v; return v * v * (3 - 2 * v); }
 
             function words() {
-                stage.classList.toggle('past-intro', pos > 0.45);
+                stage.classList.toggle('past-intro', pos > 0.3);
                 for (var k = 0; k < chapters.length; k++) {
-                    var d = pos - k, o = 1 - Math.min(1, Math.abs(d) / 0.36), el = chapters[k];
+                    var d = pos - k, el = chapters[k];
+                    var o = Math.min(1, Math.max(0, (0.5 - Math.abs(d)) / 0.2));
                     if (k === chapters.length - 1 && d > 0) { o = 1; d = 0; }
                     el.style.opacity = o;
                     el.style.visibility = o > 0.01 ? 'visible' : 'hidden';
-                    el.style.transform = 'translateY(calc(-50% + ' + (-d * 70).toFixed(1) + 'px))';
+                    el.style.setProperty('--shift', (-d * 60).toFixed(1) + 'px');
                 }
             }
 
             function frame(snap) {
                 var i0 = Math.min(STEPS - 2, Math.floor(pos)), f = pos - i0;
                 var A = forms[i0], B = forms[i0 + 1];
+                var hop = i0 === 0 || i0 + 1 === STEPS - 1;
                 // each formation holds for a while, then hands over
                 var e = ease((f - 0.3) / 0.45);
                 ctx.clearRect(0, 0, W, H);
@@ -688,11 +915,12 @@
                     var p = P[i];
                     var m = ease(e * 1.5 - p.lag * 0.5);
                     var tx = A.x[i] + (B.x[i] - A.x[i]) * m, ty = A.y[i] + (B.y[i] - A.y[i]) * m;
-                    if (snap) { p.x = tx; p.y = ty; } else { p.x += (tx - p.x) * 0.085; p.y += (ty - p.y) * 0.085; }
+                    if (snap || (hop && jump[i])) { p.x = tx; p.y = ty; jump[i] = 0; }
+                    else { p.x += (tx - p.x) * 0.1; p.y += (ty - p.y) * 0.1; }
                     var a = A.a[i] + (B.a[i] - A.a[i]) * m;
                     if (a < 0.02) continue;
                     var c = A.c[i] + (B.c[i] - A.c[i]) * m, s = A.s[i] + (B.s[i] - A.s[i]) * m;
-                    var wob = snap ? 0 : Math.sin(clock * 0.0012 + p.ph) * 0.7;
+                    var wob = snap ? 0 : Math.sin(clock * 0.0016 + p.ph) * 0.8;
                     ctx.globalAlpha = a;
                     ctx.fillStyle = c > 0.5 ? EMBER : LIGHT;
                     if (s > 2.6) { ctx.beginPath(); ctx.arc(p.x, p.y + wob, s, 0, 6.2832); ctx.fill(); }
@@ -705,7 +933,8 @@
 
             function loop(now) {
                 clock = now;
-                pos += (target - pos) * 0.1;
+                pos += (target - pos) * 0.12;
+                live();
                 words();
                 frame(false);
                 if (visible && !document.hidden) requestAnimationFrame(loop); else running = false;
@@ -717,14 +946,20 @@
 
             window.addEventListener('scroll', function () {
                 read();
-                if (reduce) { pos = target; settle(); }
+                if (reduce) { pos = target; live(); settle(); }
             }, { passive: true });
             window.addEventListener('resize', measure);
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+            stage.addEventListener('pointermove', function (ev) {
+                var b = stage.getBoundingClientRect();
+                pointer.x = ev.clientX - b.left; pointer.y = ev.clientY - b.top;
+            });
+            stage.addEventListener('pointerleave', function () { pointer.x = pointer.y = -999; });
             new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; wake(); }).observe(story);
             document.addEventListener('visibilitychange', wake);
 
             measure();
-            if (reduce) settle(); else wake();
+            if (!reduce) wake();
         })();
     </script>
 </body>
