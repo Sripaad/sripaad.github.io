@@ -1,0 +1,58 @@
+# Railway serves this site with Caddy. This is Railpack's stock static-site
+# config with two additions: stray paths redirect to the home page, and the
+# repository's housekeeping files are never served.
+{
+	admin off
+	persist_config off
+	auto_https off
+
+	log {
+		format json
+	}
+
+	servers {
+		trusted_proxies static private_ranges
+	}
+}
+
+:{$PORT:80} {
+	log {
+		format json
+	}
+
+	respond /health 200
+
+	# Security headers
+	header {
+		X-XSS-Protection "1; mode=block"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Content-Security-Policy "default-src 'self'; img-src 'self' data: https: *; style-src 'self' 'unsafe-inline' https: *; script-src 'self' 'unsafe-inline' https: *; font-src 'self' data: https: *; connect-src 'self' https: *; media-src 'self' https: *; object-src 'none'; frame-src 'self' https: *;"
+		-Server
+	}
+
+	# Paths that are not pages go back to the home page
+	@stray path /README.md /Caddyfile /index.html /404.html /src /src/* /archive /archive/*
+	redir @stray / 302
+
+	root * .
+
+	file_server {
+		hide .git
+		hide .env*
+		hide Caddyfile
+		hide README.md
+	}
+
+	encode {
+		gzip
+		zstd
+	}
+
+	try_files {path} {path}.html {path}/index.html
+
+	handle_errors {
+		rewrite * /{err.status_code}.html
+		file_server
+	}
+}
