@@ -178,42 +178,55 @@
                 ctx.beginPath(); ctx.arc(ex, ey, 3.2, 0, 6.2832); ctx.fill();
             }
 
-            function size() {
+            function size(warm) {
                 var dpr = Math.min(window.devicePixelRatio || 1, 2);
                 W = window.innerWidth; H = window.innerHeight;
                 canvas.width = W * dpr; canvas.height = H * dpr;
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                var narrow = W < 760;
+                var narrow = W < 760, n = narrow ? 1500 : 2600;
                 S = Math.min(W * (narrow ? 0.62 : 0.4), H * (narrow ? 0.34 : 0.42));
                 cx = W * (narrow ? 0.5 : 0.62); cy = H * (narrow ? 0.36 : 0.48);
-                N = narrow ? 1500 : 2600;
-                r = new Float32Array(N); th = new Float32Array(N); z = new Float32Array(N);
-                life = new Float32Array(N);
-                for (var i = 0; i < N; i++) {
-                    seed(i);
-                    // start every particle part-way through its journey
-                    for (var k = Math.random() * 520 | 0; k > 0; k--) step(i);
-                    life[i] = 40;
+                // the dots live in the vortex's own units, so they only need
+                // starting again when their number changes
+                if (n !== N) {
+                    N = n;
+                    r = new Float32Array(N); th = new Float32Array(N); z = new Float32Array(N);
+                    life = new Float32Array(N);
+                    for (var i = 0; i < N; i++) {
+                        seed(i);
+                        // start every particle part-way through its journey
+                        for (var k = Math.random() * 520 | 0; k > 0; k--) step(i);
+                        life[i] = 40;
+                    }
                 }
                 ctx.fillStyle = '#0C0D10'; ctx.fillRect(0, 0, W, H);
-                for (var f = 0; f < 24; f++) draw();
+                // draw a few frames up front so the tails are already there
+                for (var f = 0; f < (reduce ? 24 : warm || 24); f++) draw();
             }
 
+            // one loop only: it stops while the tab is hidden and restarts on return
+            var running = false;
             function loop() {
                 tiltX += (aimX - tiltX) * 0.04; lean += (aimLean - lean) * 0.04;
                 draw();
-                if (!document.hidden) requestAnimationFrame(loop);
+                if (!document.hidden) requestAnimationFrame(loop); else running = false;
             }
 
-            window.addEventListener('resize', size);
+            function start() {
+                if (!reduce && !running && !document.hidden) { running = true; requestAnimationFrame(loop); }
+            }
+
+            // resize once the window has stopped changing, not on every step of a drag
+            var later = 0;
+            window.addEventListener('resize', function () { clearTimeout(later); later = setTimeout(function () { size(8); }, 150); });
             window.addEventListener('pointermove', function (ev) {
                 aimX = 0.42 + (ev.clientY / H - 0.5) * 0.3;
                 aimLean = 0.1 + (ev.clientX / W - 0.5) * 0.24;
             });
-            document.addEventListener('visibilitychange', function () { if (!document.hidden && !reduce) requestAnimationFrame(loop); });
+            document.addEventListener('visibilitychange', start);
 
             size();
-            if (!reduce) requestAnimationFrame(loop);
+            start();
         })();
     </script>
 </body>
