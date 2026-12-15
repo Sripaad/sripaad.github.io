@@ -492,25 +492,25 @@
                 <div class="chapter">
                     <p class="when"><b>January 2024</b><span class="dim">Open source</span></p>
                     <p class="line serif">Released open-source models that detect and mask personal data. They have been downloaded more than 15 million times.</p>
-                    <p class="tags">Four models covering up to 54 categories of personal data in four languages. Independent, unpaid work; sole maintainer.</p>
+                    <p class="tags">Four models covering up to 54 categories of personal data in four languages. Sole maintainer.</p>
                 </div>
 
                 <div class="chapter">
                     <p class="when"><b>2024</b><span class="dim">SilkWork</span></p>
                     <p class="line serif">Co-founded SilkWork, an AI platform for remote hiring, and led its product and engineering as CTO.</p>
-                    <p class="tags">Selected for Accelerate Cambridge at Cambridge Judge Business School, one of 14 ventures in the cohort.</p>
+                    <p class="tags">Selected for Accelerate Cambridge at Cambridge Judge Business School.</p>
                 </div>
 
                 <div class="chapter">
-                    <p class="when"><b>2025</b><span class="dim">Saturn, Y Combinator</span></p>
-                    <p class="line serif">As Founding AI Engineer, took suitability letter generation from a prototype to a production product for UK financial advice firms.</p>
+                    <p class="when"><b>2025</b><span class="dim">Saturn, Y Combinator (2024)</span></p>
+                    <p class="line serif">Founding AI Engineer. Built suitability letter generation as a product for UK financial advice firms.</p>
                     <p class="tags">More than 9,000 letters generated for 323 advisers at 116 firms.</p>
                 </div>
 
                 <div class="chapter">
                     <p class="when"><b>Now</b><span class="dim">OpenHuman, London</span></p>
                     <p class="line serif">As Founding AI Engineer, I build simulated customers that let growth teams test pricing, paywalls and offers before committing live traffic.</p>
-                    <p class="tags">Delivered the first self-serve console within 16 days of joining.</p>
+                    <p class="tags">Built the self-serve product end to end, from experiment setup to simulation results.</p>
                 </div>
 
                 <div class="chapter">
@@ -528,7 +528,7 @@
             <div class="words serif">
                 <p>I’m Sripaad, an AI engineer based in London. I moved to the UK in 2023 and work on taking AI research into production: systems that are evaluated, observable and dependable.</p>
                 <p>I am the Founding AI Engineer at <a href="https://openhumanlab.com">OpenHuman</a>, where growth teams test pricing, paywalls and offers on simulated customers before committing live traffic.</p>
-                <p>Alongside my work I maintain open-source models that detect and mask personal data, and I serve as a hackathon judge. Outside work: badminton, acoustic guitar and Formula 1.</p>
+                <p>Alongside my work, I explore how to make AI models smaller, faster and more accessible through independent research and open-source contributions. Outside of work, you’ll find me on a badminton court, playing acoustic guitar or following Formula 1.</p>
             </div>
         </section>
 
@@ -656,7 +656,7 @@
 
             // live simulation state
             var sx, sy, home, svy, spd, fade, jump, liveA, liveB;
-            var entered = 0, made = 0, quit = 0, block = [];
+            var entered = 0, made = 0, quit = 0;
 
             // small seeded generator so the layout is the same on every visit
             function rng(seed) {
@@ -813,13 +813,6 @@
                 P = [];
                 for (i = 0; i < N; i++) P[i] = { x: sx[i], y: sy[i], lag: r(), ph: (i >> 3) * 1.7 };
 
-                // the headline's lines, so visitors can dim as they pass behind the words
-                var lead = title.parentNode, h = stage.getBoundingClientRect(), t = lead.getBoundingClientRect();
-                var mid = H * (narrow ? 0.47 : 0.5) - (t.top - h.top + t.height / 2);
-                block = Array.prototype.map.call(lead.querySelectorAll('h1 span, p'), function (el) {
-                    var q = el.getBoundingClientRect();
-                    return { x: q.left - h.left + q.width / 2, y: q.top - h.top + q.height / 2 + mid, hw: q.width / 2 + 10, hh: q.height / 2 };
-                });
             }
 
             // one step of the toy simulation: walk right, drift on slow
@@ -848,13 +841,8 @@
                         if (i && Math.random() < chance) { fade[i] = 0.999; quit++; }
                         else if (sx[i] > W + 4) { made++; respawn(i); }
                     }
-                    var a = sx[i] < 0 ? 0 : fade[i], veil = 1;
-                    for (var b = 0; b < block.length; b++) {
-                        var ex = Math.abs(sx[i] - block[b].x) - block[b].hw, ey = Math.abs(sy[i] - block[b].y) - block[b].hh;
-                        var gap = Math.sqrt((ex > 0 ? ex * ex : 0) + (ey > 0 ? ey * ey : 0)) / 46;
-                        if (gap < veil) veil = gap;
-                    }
-                    liveA.a[i] = a * 0.85 * (0.16 + 0.84 * veil * veil); liveB.a[i] = a * 0.5;
+                    var a = sx[i] < 0 ? 0 : fade[i];
+                    liveA.a[i] = a * 0.85; liveB.a[i] = a * 0.5;
                 }
                 liveA.a[0] = liveB.a[0] = 1;
                 tick++;
