@@ -6,42 +6,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sripaad Srinivasan</title>
     <meta name="description" content="Sripaad Srinivasan, founding AI engineer at OpenHuman in London. Agent systems, evaluation and privacy-preserving NLP.">
-    <meta name="color-scheme" content="light dark">
-    <meta name="theme-color" content="#ECEEF1" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#17171C" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#EEF0EC">
     <link rel="canonical" href="https://sripaad.com/">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://sripaad.com/">
     <meta property="og:title" content="Sripaad Srinivasan">
-    <meta property="og:description" content="Founding AI engineer at OpenHuman in London. Agent systems, evaluation and privacy-preserving NLP.">
+    <meta property="og:description" content="Founding AI engineer at OpenHuman in London. I build AI agents that act like people.">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:site" content="@sripaad_">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23FFC61A'/><text x='8' y='12.5' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='12' fill='%2315141A'>S</text></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23EEF0EC'/><circle cx='4' cy='8' r='1.6' fill='%23FF4D1A'/><circle cx='8' cy='5' r='1.6' fill='%23FF4D1A'/><circle cx='12' cy='9' r='1.6' fill='%23FF4D1A'/></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0..1&family=Geist+Mono:wght@400;500&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #ECEEF1;
-            --ink: #15141A;
-            --muted: #5A5C66;
-            --rule: rgba(21, 20, 26, 0.16);
-            /* one colour per kind of personal data, as an annotation tool would show them */
-            --name: #FFC61A;
-            --org: #8DB1FF;
-            --place: #6FDDAA;
-            --contact: #FF9CC2;
-            --on-mark: #15141A;
-            --gutter: clamp(1.25rem, 4vw, 3.5rem);
-        }
-
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --bg: #17171C;
-                --ink: #EDEDF0;
-                --muted: #A3A5AE;
-                --rule: rgba(237, 237, 240, 0.18);
-            }
+            --paper: #EEF0EC;
+            --ink: #121212;
+            --quiet: #6A6D66;
+            --rule: rgba(18, 18, 18, 0.22);
+            --agent: #FF4D1A;
+            --gutter: clamp(1rem, 1.6vw, 1.5rem);
+            --serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+            --sans: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+            --mono: 'Geist Mono', ui-monospace, Menlo, monospace;
+            --ease: cubic-bezier(0.33, 1, 0.68, 1);
         }
 
         *,
@@ -52,23 +40,21 @@
 
         html {
             scroll-behavior: smooth;
-            scroll-padding-top: 5rem;
             -webkit-text-size-adjust: 100%;
         }
 
         body {
             margin: 0;
-            background: var(--bg);
+            background: var(--paper);
             color: var(--ink);
-            font-family: 'Familjen Grotesk', 'Helvetica Neue', Arial, sans-serif;
-            font-size: 1.125rem;
-            line-height: 1.5;
+            font-family: var(--sans);
+            font-size: 1rem;
+            line-height: 1.35;
             -webkit-font-smoothing: antialiased;
         }
 
         h1,
         h2,
-        h3,
         p,
         ul,
         ol {
@@ -83,358 +69,269 @@
 
         a {
             color: inherit;
-            text-decoration-thickness: 0.06em;
             text-underline-offset: 0.18em;
-        }
-
-        a:hover {
-            text-decoration-thickness: 0.12em;
+            text-decoration-thickness: 1px;
         }
 
         :focus-visible {
-            outline: 3px solid var(--org);
+            outline: 2px solid var(--agent);
             outline-offset: 3px;
-            border-radius: 2px;
         }
 
-        /* ---------- entities: the page's one device ---------- */
-
-        .ent {
-            --mark: var(--name);
-            background-image: linear-gradient(var(--mark), var(--mark));
-            background-repeat: no-repeat;
-            background-position: 0 92%;
-            background-size: 100% 0.32em;
-            border-radius: 0.12em;
-            padding: 0 0.08em;
-            margin: 0 -0.08em;
-            -webkit-box-decoration-break: clone;
-            box-decoration-break: clone;
-            text-decoration: none;
+        .serif {
+            font-family: var(--serif);
+            font-weight: 380;
+            font-variation-settings: "SOFT" 40, "WONK" 1;
+            letter-spacing: -0.02em;
         }
 
-        .ent.org { --mark: var(--org); }
-        .ent.place { --mark: var(--place); }
-        .ent.contact { --mark: var(--contact); }
-
-        a.ent:hover {
-            background-size: 100% 100%;
-            color: var(--on-mark);
-        }
-
-        .ent.masked {
-            background-size: 100% 100%;
-            color: var(--on-mark);
-            margin: 0;
-            padding: 0 0.22em;
-        }
-
-        .ent.masked .v {
-            display: none;
-        }
-
-        .ent.masked::after {
-            content: "[" attr(data-label) "]";
-            font-size: 0.74em;
-            font-weight: 650;
+        .meta {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            line-height: 1.25;
             letter-spacing: 0.03em;
+            text-transform: uppercase;
         }
 
-        /* ---------- top bar ---------- */
+        /* ---------- hero ---------- */
 
-        .bar {
-            position: sticky;
+        .hero {
+            position: relative;
+            display: grid;
+            place-items: center;
+            height: 100vh;
+            height: 100svh;
+            min-height: 34rem;
+            overflow: hidden;
+        }
+
+        .hero canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .top {
+            position: absolute;
             top: 0;
-            z-index: 10;
+            left: 0;
+            right: 0;
+            z-index: 2;
             display: flex;
-            align-items: center;
-            gap: 1.5rem;
-            padding: 0.9rem var(--gutter);
-            background: var(--bg);
-            border-bottom: 1px solid var(--rule);
-            font-size: 1rem;
+            justify-content: space-between;
+            padding: 1.1rem var(--gutter);
         }
 
-        .bar .who {
-            font-weight: 650;
-            margin-right: auto;
-            white-space: nowrap;
-        }
-
-        .bar nav {
+        .top nav {
             display: flex;
-            gap: 1.5rem;
+            gap: 1.4rem;
         }
 
-        .bar nav a {
+        .top a {
             text-decoration: none;
         }
 
-        .bar nav a:hover {
+        .top a:hover {
             text-decoration: underline;
         }
 
-        .switch {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.6rem;
-            font: inherit;
-            color: inherit;
-            background: none;
-            border: 0;
-            padding: 0.25rem 0;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-
-        .switch .track {
+        .hero h1 {
             position: relative;
-            width: 2.5rem;
-            height: 1.4rem;
-            border-radius: 1rem;
-            border: 1.5px solid var(--ink);
-            transition: background-color 0.2s;
+            z-index: 1;
+            font-size: clamp(2.2rem, 4.9vw, 4.6rem);
+            line-height: 1.02;
+            text-align: center;
         }
 
-        .switch .track::after {
-            content: "";
+        /* each line rises out of its own mask, once, on load */
+        .hero h1 .line {
+            display: block;
+            overflow: hidden;
+            padding-bottom: 0.12em;
+            margin-bottom: -0.12em;
+        }
+
+        .hero h1 .line > span {
+            display: block;
+        }
+
+        .side {
             position: absolute;
             top: 50%;
-            left: 0.18rem;
-            width: 0.86rem;
-            height: 0.86rem;
-            margin-top: -0.43rem;
-            border-radius: 50%;
-            background: var(--ink);
-            transition: transform 0.2s;
+            z-index: 1;
+            color: var(--quiet);
+            transform: translateY(-50%);
         }
 
-        .switch[aria-checked="true"] .track {
-            background: var(--name);
-            border-color: var(--name);
-        }
+        .side.l { left: 11.5%; }
+        .side.r { right: 11.5%; }
 
-        .switch[aria-checked="true"] .track::after {
-            transform: translateX(1.1rem);
-            background: var(--on-mark);
-        }
-
-        /* ---------- layout ---------- */
-
-        main,
-        footer {
-            padding: 0 var(--gutter);
-        }
-
-        .hero {
-            padding: clamp(3.5rem, 11vh, 8rem) 0 clamp(3rem, 8vh, 6rem);
-        }
-
-        .hero h1 {
-            max-width: 19ch;
-            font-size: clamp(2.3rem, 6.4vw, 6rem);
-            font-weight: 500;
-            line-height: 1.06;
-            letter-spacing: -0.028em;
-            text-wrap: balance;
-        }
-
-        .hero h1 .ent.masked::after {
-            font-size: 0.5em;
-            vertical-align: 0.28em;
-        }
-
-        .hero .lede {
-            max-width: 26ch;
-            margin-top: 0.5em;
-            font-size: clamp(1.5rem, 3.2vw, 2.75rem);
-            line-height: 1.14;
-            letter-spacing: -0.018em;
-            color: var(--muted);
-            text-wrap: balance;
-        }
-
-        .explain {
-            display: grid;
-            grid-template-columns: minmax(0, 34rem) auto;
+        .tally {
+            position: absolute;
+            left: var(--gutter);
+            right: var(--gutter);
+            bottom: 1.1rem;
+            z-index: 1;
+            display: flex;
             justify-content: space-between;
-            align-items: end;
-            gap: 2rem;
-            margin-top: clamp(2.5rem, 7vh, 5rem);
-        }
-
-        .legend {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.4rem 1.4rem;
-            font-size: 1rem;
-            color: var(--muted);
-        }
-
-        .legend li {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .legend li::before {
-            content: "";
-            width: 1.4rem;
-            height: 0.5rem;
-            border-radius: 0.12em;
-            background: var(--name);
-        }
-
-        .legend .org::before { background: var(--org); }
-        .legend .place::before { background: var(--place); }
-        .legend .contact::before { background: var(--contact); }
-
-        .block {
-            display: grid;
-            grid-template-columns: minmax(8rem, 1fr) 3fr;
-            gap: 1.5rem var(--gutter);
-            padding: clamp(2.5rem, 6vh, 4.5rem) 0;
-            border-top: 1px solid var(--rule);
-        }
-
-        .block h2 {
-            font-size: 1.125rem;
-            font-weight: 650;
-        }
-
-        .prose {
-            max-width: 38rem;
-        }
-
-        .prose p + p {
-            margin-top: 1em;
-        }
-
-        .big {
-            font-size: clamp(1.35rem, 2.2vw, 1.9rem);
-            line-height: 1.28;
-            letter-spacing: -0.012em;
-        }
-
-        .muted {
-            color: var(--muted);
-        }
-
-        /* work: a real timeline, so the dates lead */
-        .work li {
-            display: grid;
-            grid-template-columns: 8.5rem minmax(0, 1fr);
-            gap: 0.25rem 1.5rem;
-            padding: 1.15rem 0;
-            border-bottom: 1px solid var(--rule);
-        }
-
-        .work li:first-child {
-            padding-top: 0;
-        }
-
-        .work time {
-            color: var(--muted);
+            gap: 1rem;
+            color: var(--quiet);
             font-variant-numeric: tabular-nums;
         }
 
-        .work h3 {
-            font-size: inherit;
-            font-weight: 650;
+        .tally b {
+            font-weight: 500;
+            color: var(--ink);
         }
 
-        .work p {
-            max-width: 36rem;
-            color: var(--muted);
+        /* ---------- sections ---------- */
+
+        main {
+            padding: 0 var(--gutter);
         }
 
-        /* projects: whole row is the link */
-        .projects a {
+        .about {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-            align-items: baseline;
-            gap: 0.25rem 1.5rem;
-            margin: 0 calc(var(--gutter) * -0.4);
-            padding: 1.1rem calc(var(--gutter) * 0.4);
-            border-bottom: 1px solid var(--rule);
-            text-decoration: none;
-            transition: background-color 0.18s, color 0.18s;
-        }
-
-        .projects li:first-child a {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 2rem var(--gutter);
+            padding: clamp(4rem, 12vh, 8rem) 0 clamp(4rem, 12vh, 8rem);
             border-top: 1px solid var(--rule);
         }
 
-        .projects .name {
-            font-size: clamp(1.6rem, 3.6vw, 3rem);
-            font-weight: 500;
-            line-height: 1.1;
-            letter-spacing: -0.022em;
-            transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+        .about .lead {
+            grid-column: 2 / 4;
+            max-width: 22em;
+            font-size: clamp(1.5rem, 2.35vw, 2.15rem);
+            line-height: 1.22;
+            letter-spacing: -0.015em;
         }
 
-        .projects .what {
-            color: var(--muted);
-            transition: color 0.18s;
+        .about .lead p + p {
+            margin-top: 0.9em;
         }
 
-        .projects a:hover,
-        .projects a:focus-visible {
+        .about .lead a:hover,
+        .hi .mail:hover {
+            color: var(--agent);
+        }
+
+        .list {
+            padding-bottom: clamp(4rem, 12vh, 8rem);
+        }
+
+        .list h2 {
+            font-size: clamp(2rem, 3.4vw, 3rem);
+            line-height: 1.05;
+            margin-bottom: 1.6rem;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            column-gap: var(--gutter);
+            align-items: baseline;
+            padding: 0.62rem 0;
+            border-bottom: 1px solid var(--rule);
+            text-decoration: none;
+            transition: background-color 0.25s var(--ease), color 0.25s var(--ease), padding 0.5s var(--ease);
+        }
+
+        .row .end {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .row .end > :last-child {
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .row.head {
+            align-items: end;
+            color: var(--quiet);
+            padding-bottom: 0.5rem;
+        }
+
+        a.row:hover,
+        a.row:focus-visible {
             background: var(--ink);
-            color: var(--bg);
+            color: var(--paper);
+            padding-left: 0.9rem;
+            padding-right: 0.9rem;
+            outline: none;
         }
 
-        .projects a:hover .what,
-        .projects a:focus-visible .what {
-            color: var(--bg);
+        .note {
+            max-width: 34em;
+            margin-top: 1.4rem;
+            color: var(--quiet);
         }
 
-        .projects a:hover .name {
-            transform: translateX(0.35em);
+        .hi {
+            padding: clamp(3rem, 10vh, 7rem) 0 clamp(4rem, 12vh, 8rem);
+            border-top: 1px solid var(--rule);
+            text-align: center;
         }
 
-        .contact-mail {
-            display: inline-block;
-            font-size: clamp(1.5rem, 4.6vw, 4rem);
-            font-weight: 500;
-            line-height: 1.15;
-            letter-spacing: -0.024em;
+        .hi h2 {
+            font-family: var(--sans);
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--quiet);
+            margin-bottom: 0.6rem;
+        }
+
+        .hi .mail {
+            font-size: clamp(1.7rem, 5.4vw, 5rem);
+            line-height: 1.05;
+            text-decoration-thickness: 0.035em;
+            text-underline-offset: 0.12em;
             overflow-wrap: anywhere;
         }
 
-        .links {
+        .hi ul {
             display: flex;
+            justify-content: center;
             flex-wrap: wrap;
-            gap: 0.5rem 1.75rem;
-            margin-top: 1.75rem;
+            gap: 0.6rem 1.6rem;
+            margin-top: 2.2rem;
         }
 
         footer {
             display: flex;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 0.5rem 2rem;
-            padding-top: 1.25rem;
-            padding-bottom: 2rem;
-            border-top: 1px solid var(--rule);
-            font-size: 1rem;
-            color: var(--muted);
+            gap: 0.5rem 1.5rem;
+            padding: 1.1rem var(--gutter);
+            color: var(--quiet);
         }
 
-        /* ---------- load: the marks are drawn in once, in reading order ---------- */
+        /* ---------- motion ---------- */
 
         @media (prefers-reduced-motion: no-preference) {
-            .js .hero .ent:not(.masked) {
-                background-size: 0% 0.32em;
+            .js .hero h1 .line > span {
+                transform: translateY(110%);
             }
 
-            .js.ready .hero .ent:not(.masked) {
-                background-size: 100% 0.32em;
-                transition: background-size 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) calc(0.35s + var(--i, 0) * 0.14s);
+            .js.ready .hero h1 .line > span {
+                transform: none;
+                transition: transform 1s var(--ease) calc(0.15s + var(--i) * 0.09s);
             }
 
-            .js.settled .hero .ent {
-                transition: none;
+            .js .side,
+            .js .tally,
+            .js .top {
+                opacity: 0;
+            }
+
+            .js.ready .side,
+            .js.ready .tally,
+            .js.ready .top {
+                opacity: 1;
+                transition: opacity 0.8s ease 0.9s;
             }
         }
 
@@ -443,38 +340,48 @@
                 scroll-behavior: auto;
             }
 
-            * {
-                transition: none !important;
+            .row {
+                transition: none;
             }
         }
 
-        @media (max-width: 760px) {
-            body {
-                font-size: 1.0625rem;
-            }
+        /* ---------- small screens ---------- */
 
-            .bar nav {
+        @media (max-width: 800px) {
+            .side {
                 display: none;
             }
 
-            .explain,
-            .block {
-                grid-template-columns: 1fr;
-            }
-
-            .explain {
-                justify-content: start;
-            }
-
-            .work li,
-            .projects a {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 420px) {
-            .switch .text-long {
+            .tally > :last-child {
                 display: none;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+            }
+
+            .about .lead {
+                grid-column: auto;
+            }
+
+            .row {
+                grid-template-columns: minmax(0, 1fr) auto;
+            }
+
+            .row > :nth-child(2),
+            .row .end > :first-child {
+                display: none;
+            }
+
+            .row.jobs > :nth-child(2) {
+                display: block;
+                grid-column: 1;
+                grid-row: 2;
+                color: var(--quiet);
+            }
+
+            a.row.jobs:hover > :nth-child(2) {
+                color: inherit;
             }
         }
     </style>
@@ -482,165 +389,284 @@
 </head>
 
 <body>
-    <header class="bar">
-        <a class="who ent" data-label="NAME" href="#top"><span class="v">Sripaad Srinivasan</span></a>
-        <nav aria-label="Sections">
-            <a href="#work">Work</a>
-            <a href="#projects">Projects</a>
-            <a href="#contact">Contact</a>
-        </nav>
-        <button class="switch" id="mask" type="button" role="switch" aria-checked="false">
-            <span>Mask<span class="text-long"> personal data</span></span>
-            <span class="track" aria-hidden="true"></span>
-        </button>
+    <header class="hero" id="top">
+        <canvas aria-hidden="true"></canvas>
+
+        <div class="top meta">
+            <a href="#top">sripaad.com</a>
+            <nav aria-label="Sections">
+                <a href="#work">Work</a>
+                <a href="#made">Projects</a>
+                <a href="#hi">Contact</a>
+            </nav>
+        </div>
+
+        <h1 class="serif">
+            <span class="line" style="--i:0"><span>Sripaad Srinivasan</span></span>
+            <span class="line" style="--i:1"><span>builds AI agents</span></span>
+            <span class="line" style="--i:2"><span>that act like people.</span></span>
+        </h1>
+
+        <p class="side l meta">Founding AI engineer<br>OpenHuman</p>
+        <p class="side r meta">London<br>51.5° N</p>
+
+        <p class="tally meta">
+            <span><b id="entered">0</b> simulated visitors, <b id="made">0%</b> made it across</span>
+            <span>Your cursor is in their way</span>
+        </p>
     </header>
 
-    <main id="top">
-        <section class="hero">
-            <h1>I’m <span class="ent" data-label="GIVENNAME"><span class="v">Sripaad</span></span> <span class="ent" data-label="SURNAME"><span class="v">Srinivasan</span></span>, founding AI engineer at <a class="ent org" data-label="ORG" href="https://openhumanlab.com"><span class="v">OpenHuman</span></a> in <span class="ent place" data-label="CITY"><span class="v">London</span></span>.</h1>
-            <p class="lede">I build agent systems that are evaluated, observable and reliable in production.</p>
-
-            <div class="explain">
-                <p>The marks are what a privacy model picks out of this page. I train those as well: my open PII detection models have 14M+ downloads. Use the Mask switch to watch one redact me.</p>
-                <ul class="legend" aria-label="What each colour marks">
-                    <li>Name</li>
-                    <li class="org">Organisation</li>
-                    <li class="place">Place</li>
-                    <li class="contact">Contact</li>
-                </ul>
+    <main>
+        <section class="about">
+            <p class="meta">Hello</p>
+            <div class="lead serif">
+                <p>Hi, I’m Sripaad. I live in London, and I like building AI systems you can trust in production: evaluated, observable and a little bit boring.</p>
+                <p>By day I’m the founding AI engineer at <a href="https://openhumanlab.com">OpenHuman</a>. We simulate thousands of human-like agents to predict how real users move through a product, before anyone runs an A/B test. The dots up top are a toy version.</p>
+                <p>Off the clock it’s badminton, an acoustic guitar, and Formula 1 on Sundays.</p>
             </div>
         </section>
 
-        <section class="block" id="now">
-            <h2>Now</h2>
-            <div class="prose">
-                <p class="big">Helping build <a class="ent org" data-label="ORG" href="https://openhumanlab.com"><span class="v">OpenHuman</span></a>: simulations of thousands of human-like agents that predict how real users move through a product, before anyone runs an A/B test.</p>
-                <p class="muted">Updated December 2026.</p>
+        <section class="list" id="work">
+            <h2 class="serif">Where I’ve worked</h2>
+            <div class="row head meta" aria-hidden="true">
+                <span>Role</span>
+                <span>Company</span>
+                <span class="end"><span>Doing</span><span>Years</span></span>
             </div>
-        </section>
-
-        <section class="block" id="work">
-            <h2>Work</h2>
-            <ol class="work">
-                <li>
-                    <time>2026 to now</time>
-                    <div>
-                        <h3>Founding AI Engineer, <a class="ent org" data-label="ORG" href="https://openhumanlab.com"><span class="v">OpenHuman</span></a></h3>
-                        <p>Agent simulations of real user behaviour.</p>
-                    </div>
-                </li>
-                <li>
-                    <time>2025 to 2026</time>
-                    <div>
-                        <h3>Founding AI Engineer, <a class="ent org" data-label="ORG" href="https://www.ycombinator.com/companies/saturn"><span class="v">Saturn</span></a> (YC 24)</h3>
-                        <p>Document intelligence agents for regulated fintech. Took 40 hours of work down to 15 minutes.</p>
-                    </div>
-                </li>
-                <li>
-                    <time>2024</time>
-                    <div>
-                        <h3>NLP Research Engineer, <a class="ent org" data-label="ORG" href="https://ai4privacy.com/"><span class="v">AI4Privacy</span></a></h3>
-                        <p>Privacy-preserving named entity recognition models.</p>
-                    </div>
-                </li>
-                <li>
-                    <time>2023 to 2024</time>
-                    <div>
-                        <h3>MSc Artificial Intelligence, <span class="ent org" data-label="ORG"><span class="v">Royal Holloway</span></span></h3>
-                        <p>Distinction. Dissertation on FocusNet, instruction-based zero-shot NER.</p>
-                    </div>
-                </li>
-                <li>
-                    <time>2021 to 2023</time>
-                    <div>
-                        <h3>Deep Learning Engineer, <a class="ent org" data-label="ORG" href="https://www.zoho.com/"><span class="v">Zoho</span></a></h3>
-                        <p>Production NLP serving 250k+ requests a day.</p>
-                    </div>
-                </li>
+            <ol>
+                <li><a class="row jobs" href="https://openhumanlab.com">
+                        <span>Founding AI Engineer</span>
+                        <span>OpenHuman</span>
+                        <span class="end"><span>Agent simulations of real users</span><span>2026 to now</span></span>
+                    </a></li>
+                <li><a class="row jobs" href="https://www.ycombinator.com/companies/saturn">
+                        <span>Founding AI Engineer</span>
+                        <span>Saturn (YC 24)</span>
+                        <span class="end"><span>Document agents for regulated fintech</span><span>2025 to 2026</span></span>
+                    </a></li>
+                <li><a class="row jobs" href="https://ai4privacy.com/">
+                        <span>NLP Research Engineer</span>
+                        <span>AI4Privacy</span>
+                        <span class="end"><span>Privacy-preserving NER models</span><span>2024</span></span>
+                    </a></li>
+                <li><div class="row jobs">
+                        <span>MSc Artificial Intelligence, Distinction</span>
+                        <span>Royal Holloway</span>
+                        <span class="end"><span>Zero-shot NER dissertation</span><span>2023 to 2024</span></span>
+                    </div></li>
+                <li><a class="row jobs" href="https://www.zoho.com/">
+                        <span>Deep Learning Engineer</span>
+                        <span>Zoho</span>
+                        <span class="end"><span>NLP at 250k+ requests a day</span><span>2021 to 2023</span></span>
+                    </a></li>
             </ol>
+            <p class="note">At Saturn the agents took a 40-hour document review down to 15 minutes. Mostly I work in Python and TypeScript, with LangGraph, the Claude Agent SDK, PyTorch, Postgres and a lot of evals.</p>
         </section>
 
-        <section class="block" id="projects">
-            <h2>Projects</h2>
-            <ul class="projects">
-                <li><a href="https://huggingface.co/Isotonic">
-                        <span class="name">Isotonic</span>
-                        <span class="what">PII detection models on Hugging Face, with 14M+ downloads.</span>
+        <section class="list" id="made">
+            <h2 class="serif">Some things I made</h2>
+            <div class="row head meta" aria-hidden="true">
+                <span>Project</span>
+                <span>What it does</span>
+                <span class="end"><span></span><span>Lives on</span></span>
+            </div>
+            <ul>
+                <li><a class="row jobs" href="https://huggingface.co/Isotonic">
+                        <span>Isotonic</span>
+                        <span>PII detection models, 14M+ downloads</span>
+                        <span class="end"><span></span><span>Hugging Face</span></span>
                     </a></li>
-                <li><a href="https://github.com/Sripaad/ai4privacy">
-                        <span class="name">ai4privacy</span>
-                        <span class="what">A Python wrapper that masks personal data in text.</span>
+                <li><a class="row jobs" href="https://github.com/Sripaad/ai4privacy">
+                        <span>ai4privacy</span>
+                        <span>Masks personal data in text</span>
+                        <span class="end"><span></span><span>GitHub</span></span>
                     </a></li>
-                <li><a href="https://github.com/Sripaad/GDPR-RAG">
-                        <span class="name">GDPR-RAG</span>
-                        <span class="what">A retrieval and evaluation pipeline over the GDPR articles.</span>
+                <li><a class="row jobs" href="https://github.com/Sripaad/GDPR-RAG">
+                        <span>GDPR-RAG</span>
+                        <span>Retrieval and evals over the GDPR articles</span>
+                        <span class="end"><span></span><span>GitHub</span></span>
                     </a></li>
-                <li><a href="https://github.com/Sripaad/MinHash-LSH-Deduplicate">
-                        <span class="name">MinHash LSH</span>
-                        <span class="what">Near-duplicate removal for Hugging Face datasets.</span>
+                <li><a class="row jobs" href="https://github.com/Sripaad/MinHash-LSH-Deduplicate">
+                        <span>MinHash LSH</span>
+                        <span>Near-duplicate removal for datasets</span>
+                        <span class="end"><span></span><span>GitHub</span></span>
                     </a></li>
             </ul>
         </section>
 
-        <section class="block" id="about">
-            <h2>Toolkit</h2>
-            <div class="prose">
-                <p>Python, TypeScript, FastAPI, LangGraph, the Claude Agent SDK, RAG, evals, observability, PyTorch, AWS, Docker and Postgres.</p>
-                <p class="muted">Away from the keyboard: badminton, an acoustic guitar, and Formula 1 on Sundays.</p>
-            </div>
-        </section>
-
-        <section class="block" id="contact">
-            <h2>Contact</h2>
-            <div>
-                <a class="contact-mail ent contact" data-label="EMAIL" href="mailto:sripaad751@gmail.com"><span class="v">sripaad751@gmail.com</span></a>
-                <ul class="links">
-                    <li><a href="https://github.com/Sripaad">GitHub</a></li>
-                    <li><a href="https://www.linkedin.com/in/sripaad-srinivasan">LinkedIn</a></li>
-                    <li><a href="https://x.com/sripaad_">X</a></li>
-                    <li><a href="https://huggingface.co/Isotonic">Hugging Face</a></li>
-                    <li><a href="https://www.kaggle.com/sripaadsrinivasan">Kaggle</a></li>
-                    <li><a href="src/sripaad_srinivasan.pdf">Resume (PDF)</a></li>
-                </ul>
-            </div>
+        <section class="hi" id="hi">
+            <h2>Say hi</h2>
+            <a class="mail serif" href="mailto:sripaad751@gmail.com">sripaad751@gmail.com</a>
+            <ul>
+                <li><a href="https://github.com/Sripaad">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/sripaad-srinivasan">LinkedIn</a></li>
+                <li><a href="https://x.com/sripaad_">X</a></li>
+                <li><a href="https://huggingface.co/Isotonic">Hugging Face</a></li>
+                <li><a href="https://www.kaggle.com/sripaadsrinivasan">Kaggle</a></li>
+                <li><a href="src/sripaad_srinivasan.pdf">Resume (PDF)</a></li>
+            </ul>
         </section>
     </main>
 
-    <footer>
-        <span>© 2026 <span class="ent" data-label="NAME"><span class="v">Sripaad Srinivasan</span></span></span>
-        <a href="archive/2026-terminal/">Previous version of this site</a>
-        <span><span class="ent place" data-label="CITY"><span class="v">London</span></span>, UK</span>
+    <footer class="meta">
+        <span>© 2026 Sripaad Srinivasan</span>
+        <a href="archive/2026-terminal/">The old terminal site</a>
     </footer>
 
     <script>
+        // Hero: a toy crowd simulation. Agents cross the page left to right,
+        // steer around the headline and the cursor, and some give up on the way.
         (function () {
             var root = document.documentElement;
-            var ents = Array.prototype.slice.call(document.querySelectorAll('.ent'));
-            var toggle = document.getElementById('mask');
+            var hero = document.querySelector('.hero');
+            var canvas = hero.querySelector('canvas');
+            var title = hero.querySelector('h1');
+            var elEntered = document.getElementById('entered');
+            var elMade = document.getElementById('made');
+            var ctx = canvas.getContext('2d');
             var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            var timers = [];
+            var color = getComputedStyle(root).getPropertyValue('--agent').trim();
 
-            // load: draw the hero marks in reading order, then drop the transition
-            document.querySelectorAll('.hero .ent').forEach(function (el, i) {
-                el.style.setProperty('--i', i);
+            var W = 0, H = 0, block = null;
+            var agents = [];
+            var entered = 0, made = 0, carry = 0, frame = 0;
+            var pointer = { x: -999, y: -999 };
+            var visible = true, raf = 0;
+
+            function measure() {
+                var dpr = Math.min(window.devicePixelRatio || 1, 2);
+                W = hero.clientWidth;
+                H = hero.clientHeight;
+                canvas.width = W * dpr;
+                canvas.height = H * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                var h = hero.getBoundingClientRect(), t = title.getBoundingClientRect();
+                block = {
+                    x: t.left - h.left + t.width / 2,
+                    y: t.top - h.top + t.height / 2,
+                    rx: t.width / 2 + Math.min(48, W * 0.04),
+                    ry: t.height / 2 + 26
+                };
+            }
+
+            function spawn() {
+                entered++;
+                var y = H * (0.06 + Math.random() * 0.88);
+                agents.push({
+                    x: -4, y: y, home: y, vy: 0,
+                    speed: 0.8 + Math.random() * 1.1,
+                    phase: Math.random() * 6.28,
+                    fade: 0
+                });
+            }
+
+            function step() {
+                frame++;
+                carry += Math.max(0.35, W / 900);
+                while (carry >= 1) { carry--; spawn(); }
+
+                // tuned so roughly 6 in 10 reach the far side when left alone
+                var quit = 0.26 / (W / 1.35);
+
+                for (var i = agents.length - 1; i >= 0; i--) {
+                    var a = agents[i];
+
+                    // steer round the headline
+                    var nx = (a.x - block.x) / block.rx, ny = (a.y - block.y) / block.ry;
+                    var d = Math.sqrt(nx * nx + ny * ny);
+                    var slow = 1;
+                    if (d < 1.7) {
+                        var side = ny === 0 ? (a.home < block.y ? -1 : 1) : (ny < 0 ? -1 : 1);
+                        var push = (1.7 - d) / 1.7;
+                        a.vy += side * push * (d < 1 ? 0.9 : 0.22);
+                        if (nx < 0) slow = 1 - push * 0.45;
+                    } else {
+                        a.vy += (a.home - a.y) * 0.0006;
+                    }
+
+                    // and round the cursor, which also puts people off
+                    var px = a.x - pointer.x, py = a.y - pointer.y;
+                    var pd = Math.sqrt(px * px + py * py);
+                    var chance = quit;
+                    if (pd < 110) {
+                        var f = (110 - pd) / 110;
+                        a.vy += (py < 0 ? -1 : 1) * f * 0.5;
+                        slow *= 1 - f * 0.5;
+                        chance = quit * 20;
+                    }
+
+                    a.vy = a.vy * 0.9 + Math.sin(frame * 0.02 + a.phase) * 0.012;
+
+                    if (a.fade) {
+                        a.fade++;
+                        a.x += a.speed * 0.25;
+                        if (a.fade > 45) { agents.splice(i, 1); continue; }
+                    } else {
+                        a.x += a.speed * slow;
+                        a.y += a.vy;
+                        if (Math.random() < chance) a.fade = 1;
+                        if (a.x > W + 4) { made++; agents.splice(i, 1); }
+                    }
+                }
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, W, H);
+                ctx.fillStyle = color;
+                for (var i = 0; i < agents.length; i++) {
+                    var a = agents[i];
+                    ctx.globalAlpha = a.fade ? 1 - a.fade / 45 : 1;
+                    ctx.fillRect(a.x, a.y, 2.2, 2.2);
+                }
+                ctx.globalAlpha = 1;
+            }
+
+            function report() {
+                var done = entered - agents.length;
+                elEntered.textContent = entered.toLocaleString('en-GB');
+                elMade.textContent = (made ? Math.round(made / done * 100) : 0) + '%';
+            }
+
+            function loop() {
+                step();
+                draw();
+                if (frame % 12 === 0) report();
+                raf = visible && !document.hidden ? requestAnimationFrame(loop) : 0;
+            }
+
+            function wake() {
+                if (!raf && !reduce && visible && !document.hidden) raf = requestAnimationFrame(loop);
+            }
+
+            measure();
+            window.addEventListener('resize', measure);
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+
+            hero.addEventListener('pointermove', function (e) {
+                var r = hero.getBoundingClientRect();
+                pointer.x = e.clientX - r.left;
+                pointer.y = e.clientY - r.top;
             });
+            hero.addEventListener('pointerleave', function () { pointer.x = pointer.y = -999; });
+
+            new IntersectionObserver(function (entries) {
+                visible = entries[0].isIntersecting;
+                wake();
+            }).observe(hero);
+            document.addEventListener('visibilitychange', wake);
+
             requestAnimationFrame(function () {
                 requestAnimationFrame(function () { root.classList.add('ready'); });
             });
-            setTimeout(function () { root.classList.add('settled'); }, 2200);
 
-            // mask: sweep down the page like a model working through the text
-            toggle.addEventListener('click', function () {
-                var on = toggle.getAttribute('aria-checked') !== 'true';
-                toggle.setAttribute('aria-checked', String(on));
-                root.classList.add('settled');
-                timers.forEach(clearTimeout);
-                timers = ents.map(function (el, i) {
-                    return setTimeout(function () {
-                        el.classList.toggle('masked', on);
-                    }, reduce ? 0 : i * 45);
-                });
-            });
+            if (reduce) {
+                // no animation: run the crowd forward and show one still frame
+                for (var n = 0; n < 1400; n++) step();
+                draw();
+                report();
+            } else {
+                wake();
+            }
         })();
     </script>
 </body>
