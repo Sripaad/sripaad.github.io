@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <script>if (location.hostname === "sripaad.github.io") location.replace("https://sripaad.com" + location.pathname + location.search + location.hash);</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inference · Sripaad Srinivasan</title>
+    <meta name="description" content="Hosted inference for the models Sripaad Srinivasan trains and open-sources. Not live yet.">
+    <meta name="color-scheme" content="dark">
+    <meta name="theme-color" content="#0C0D10">
+    <link rel="canonical" href="https://sripaad.com/inference">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23000'/><text x='2' y='13' font-family='monospace' font-size='13' fill='%230f0'>$</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0..1&family=Instrument+Sans:wght@400..600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --night: #0C0D10;
+            --light: #ECE8E0;
+            --dim: #96938D;
+            --ember: #F08A3C;
+            --gutter: clamp(1.1rem, 2.2vw, 2rem);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: var(--night);
+            color: var(--light);
+            font-family: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.4;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        a {
+            color: inherit;
+            text-decoration-thickness: 1px;
+            text-underline-offset: 0.2em;
+        }
+
+        a:hover {
+            color: var(--ember);
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--ember);
+            outline-offset: 4px;
+        }
+
+        .corner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 1.2rem var(--gutter);
+            font-size: 0.95rem;
+            text-decoration: none;
+        }
+
+        .corner:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            position: fixed;
+            left: max(var(--gutter), 7.5vw);
+            bottom: clamp(2.5rem, 12vh, 7rem);
+            max-width: calc(100vw - 2 * var(--gutter));
+        }
+
+        h1 {
+            margin: 0;
+            font-family: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+            font-weight: 340;
+            font-variation-settings: "SOFT" 40, "WONK" 1;
+            font-size: clamp(3rem, 8vw, 6.5rem);
+            line-height: 0.95;
+            letter-spacing: -0.03em;
+        }
+
+        p {
+            margin: 1.1rem 0 0;
+            font-size: 1.1rem;
+            max-width: 30rem;
+        }
+
+        p a {
+            white-space: nowrap;
+        }
+
+        .dim {
+            color: var(--dim);
+        }
+
+        @media (max-width: 760px) {
+            main {
+                left: var(--gutter);
+                bottom: 2.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <canvas aria-hidden="true"></canvas>
+    <a class="corner" href="https://sripaad.com/">sripaad.com</a>
+    <main>
+        <h1>Inference, soon.</h1>
+        <p>Hosted inference for the models I train and open-source. <span class="dim">Not live yet.</span></p>
+        <p><a href="https://huggingface.co/Isotonic">Models on Hugging Face</a> <span class="dim">·</span> <a href="https://sripaad.com/">Back to sripaad.com</a></p>
+    </main>
+
+    <script>
+        // Dots drift in from the left as a loose cloud, pass through a narrow
+        // waist, and leave on the right in ordered rows. One of them is orange.
+        (function () {
+            var canvas = document.querySelector('canvas'), ctx = canvas.getContext('2d');
+            var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var W = 0, H = 0, N = 0, rows = 0, cols = 0, gap = 0, cy = 0, spread = 0, waist = 0.5;
+            var oy, ox, ph, clock = 0;
+
+            function ease(v) { v = v < 0 ? 0 : v > 1 ? 1 : v; return v * v * (3 - 2 * v); }
+
+            function size() {
+                var dpr = Math.min(window.devicePixelRatio || 1, 2);
+                W = window.innerWidth; H = window.innerHeight;
+                canvas.width = W * dpr; canvas.height = H * dpr;
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                var narrow = W < 760;
+                rows = narrow ? 5 : 7; gap = narrow ? 11 : 14;
+                cols = Math.ceil(W / gap) + 1;
+                cy = H * (narrow ? 0.4 : 0.36);
+                spread = Math.min(H * (narrow ? 0.2 : 0.2), 190);
+                waist = narrow ? 0.5 : 0.56;
+                if (rows * cols !== N) {
+                    N = rows * cols;
+                    oy = new Float32Array(N); ox = new Float32Array(N); ph = new Float32Array(N);
+                    for (var i = 0; i < N; i++) {
+                        // a rough bell shape, so the cloud is denser in the middle
+                        oy[i] = (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
+                        ox[i] = Math.random() - 0.5;
+                        ph[i] = Math.random() * 6.2832;
+                    }
+                }
+                draw();
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, W, H);
+                var span = cols * gap, ex = 0, ey = 0;
+                for (var i = 0; i < N; i++) {
+                    var c = i % cols, r = (i / cols) | 0;
+                    // every dot keeps its slot in a steady stream moving right
+                    var x = ((c * gap + clock * 0.42) % span + span) % span - gap;
+                    var u = x / W;
+                    // loose before the waist, ordered after it
+                    var loose = 1 - ease((u - 0.04) / (waist - 0.1));
+                    var order = ease((u - waist) / 0.14);
+                    var y = cy
+                        + oy[i] * spread * loose
+                        + Math.sin(clock * 0.018 + ph[i]) * 7 * loose
+                        + (r - (rows - 1) / 2) * gap * order;
+                    x += ox[i] * gap * 5 * loose;
+                    var a = 0.22 + 0.68 * order;
+                    if (i === 0) { ex = x; ey = y; continue; }
+                    ctx.globalAlpha = a;
+                    ctx.fillStyle = '#ECE8E0';
+                    ctx.beginPath(); ctx.arc(x, y, 1.1 + 0.5 * order, 0, 6.2832); ctx.fill();
+                }
+                ctx.globalAlpha = 1;
+                ctx.fillStyle = '#F08A3C';
+                ctx.beginPath(); ctx.arc(ex, ey, 3.2, 0, 6.2832); ctx.fill();
+            }
+
+            // one loop only: it stops while the tab is hidden and restarts on return
+            var running = false, last = 0;
+            function loop(now) {
+                var dt = last ? Math.min(50, now - last) : 16.7;
+                last = now;
+                clock += dt / 16.7;
+                draw();
+                if (!document.hidden) requestAnimationFrame(loop); else { running = false; last = 0; }
+            }
+            function start() {
+                if (!reduce && !running && !document.hidden) { running = true; requestAnimationFrame(loop); }
+            }
+
+            var later = 0;
+            window.addEventListener('resize', function () { clearTimeout(later); later = setTimeout(size, 150); });
+            document.addEventListener('visibilitychange', start);
+
+            clock = 400;
+            size();
+            start();
+        })();
+    </script>
+</body>
+
+</html>
