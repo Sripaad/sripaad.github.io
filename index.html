@@ -343,7 +343,12 @@
             padding: 0.66rem 0;
             border-bottom: 1px solid var(--rule);
             text-decoration: none;
-            transition: background-color 0.25s var(--ease), color 0.25s var(--ease), padding 0.5s var(--ease);
+            transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+        }
+
+        .row > span,
+        .row .end > span {
+            transition: transform 0.5s var(--ease);
         }
 
         .row .end {
@@ -365,9 +370,28 @@
         a.row:focus-visible {
             background: var(--light);
             color: var(--night);
-            padding-left: 0.9rem;
-            padding-right: 0.9rem;
             outline: none;
+        }
+
+        /* on hover the text slides inwards; transforms keep the row's height */
+        a.row:hover > :first-child,
+        a.row:focus-visible > :first-child {
+            transform: translateX(0.9rem);
+        }
+
+        a.row:hover > :nth-child(2),
+        a.row:focus-visible > :nth-child(2) {
+            transform: translateX(0.3rem);
+        }
+
+        a.row:hover .end > :first-child:not(:only-child),
+        a.row:focus-visible .end > :first-child:not(:only-child) {
+            transform: translateX(-0.3rem);
+        }
+
+        a.row:hover .end > :last-child,
+        a.row:focus-visible .end > :last-child {
+            transform: translateX(-0.9rem);
         }
 
         .hi {
@@ -411,6 +435,8 @@
 
         @media (prefers-reduced-motion: reduce) {
             .row,
+            .row > span,
+            .row .end > span,
             .js .hint {
                 transition: none;
             }
@@ -430,6 +456,14 @@
 
             .mail {
                 padding: 0.2em 0;
+            }
+        }
+
+        /* between phone and wide desktop the Experience descriptions need
+           more room than the role and company columns */
+        @media (min-width: 761px) and (max-width: 1320px) {
+            #work .row {
+                grid-template-columns: minmax(0, 0.85fr) minmax(0, 0.85fr) minmax(0, 1.7fr);
             }
         }
 
@@ -478,6 +512,11 @@
 
             a.row:hover > :nth-child(2) {
                 color: inherit;
+            }
+
+            a.row:hover > :nth-child(2),
+            a.row:focus-visible > :nth-child(2) {
+                transform: translateX(0.9rem);
             }
 
             .row .end > :first-child:not(:only-child) {

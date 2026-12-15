@@ -109,6 +109,23 @@
                 bottom: 2.2rem;
             }
         }
+
+        @media (max-height: 480px) and (orientation: landscape) {
+            main {
+                left: var(--gutter);
+                bottom: 1.4rem;
+                max-width: 46vw;
+            }
+
+            h1 {
+                font-size: 3.6rem;
+            }
+
+            p {
+                margin-top: 0.7rem;
+                font-size: 1rem;
+            }
+        }
     </style>
 </head>
 
@@ -186,6 +203,11 @@
                 var narrow = W < 760, n = narrow ? 1500 : 2600;
                 S = Math.min(W * (narrow ? 0.62 : 0.4), H * (narrow ? 0.34 : 0.42));
                 cx = W * (narrow ? 0.5 : 0.62); cy = H * (narrow ? 0.36 : 0.48);
+                // a phone on its side: the vortex takes the right, the words the left
+                if (H <= 480 && W > H) {
+                    S = Math.min(W * 0.26, H * 0.4);
+                    cx = W * 0.74; cy = H * 0.46;
+                }
                 // the dots live in the vortex's own units, so they only need
                 // starting again when their number changes
                 if (n !== N) {
